@@ -5,9 +5,9 @@ import { PhosphorArrowLeft, PhosphorHouse } from "../components/icons";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="min-h-[calc(100vh-20rem)] flex flex-col justify-between">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "404 Not Found" }]} />
-      <div className="flex flex-col items-center justify-center text-center py-12 sm:py-20 gap-6">
+      <div className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-6 my-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-structural)]">
           <span>Error 404 &bull; Page Not Found</span>
         </div>

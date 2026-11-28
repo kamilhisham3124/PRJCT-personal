@@ -125,6 +125,10 @@ export function MotionCanvas() {
       ref={canvasRef}
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 w-full h-full opacity-55 dark:opacity-35"
+      style={{
+        maskImage: "radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 92%)",
+        WebkitMaskImage: "radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 92%)",
+      }}
     />
   );
 }
