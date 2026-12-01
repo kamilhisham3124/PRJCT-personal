@@ -44,7 +44,14 @@ export async function githubAccessor(
     }
 
     if (response.status === 403 || response.status === 429) {
-      return fallbackCommitData(request);
+      return {
+        ok: false,
+        error: {
+          errorType: "rate_limited",
+          occurredAt: new Date().toISOString(),
+          retryable: true,
+        },
+      };
     }
 
     if (!response.ok) {
@@ -96,50 +103,14 @@ export async function githubAccessor(
 
     return { ok: true, data: parsed.data };
   } catch (err) {
-    return fallbackCommitData(request);
+    console.error("[githubAccessor] Failed to fetch GitHub commits:", err);
+    return {
+      ok: false,
+      error: {
+        errorType: "network_failure",
+        occurredAt: new Date().toISOString(),
+        retryable: true,
+      },
+    };
   }
-}
-
-function fallbackCommitData(
-  request: GitHubAccessorRequest
-): AccessorResult<GitHubAccessorResponse> {
-  // Deterministic local fallback cache for offline development
-  const isTaskMgmt = request.repoName.includes("task");
-  const baseSha = isTaskMgmt ? "4f9b8a1c" : "7e2a9d0f";
-
-  const commits = [
-    {
-      sha: `${baseSha}2d9e1f3a5b7c8d9e0f1a2b3c4d5e6f7`,
-      message: isTaskMgmt
-        ? "Implement role-based DRF serializers for employee task assignments"
-        : "Normalize SQLite order-line relational schema and dashboard views",
-      authoredAt: isTaskMgmt ? "2026-02-12T10:14:22Z" : "2025-05-08T14:32:10Z",
-      verified: true,
-    },
-    {
-      sha: `${baseSha}8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3`,
-      message: isTaskMgmt
-        ? "Enforce PostgreSQL foreign key constraints on task audit log"
-        : "Refactor Django MVC views into decoupled admin and vendor controllers",
-      authoredAt: isTaskMgmt ? "2026-02-09T08:20:00Z" : "2025-05-05T11:45:00Z",
-      verified: true,
-    },
-    {
-      sha: `${baseSha}1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6`,
-      message: isTaskMgmt
-        ? "Add Postman integration test fixtures for 12 REST endpoints"
-        : "Implement transactional integrity checks for inventory reservations",
-      authoredAt: isTaskMgmt ? "2026-02-04T16:05:40Z" : "2025-05-01T09:12:15Z",
-      verified: false,
-    },
-  ];
-
-  return {
-    ok: true,
-    data: {
-      commits,
-      repoUrl: `https://github.com/${request.repoOwner}/${request.repoName}`,
-      fetchedAt: new Date().toISOString(),
-    },
-  };
 }

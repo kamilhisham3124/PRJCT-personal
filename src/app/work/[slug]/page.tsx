@@ -9,6 +9,7 @@ import { MetricsCard } from "../../../components/shared/MetricsCard";
 import { ProjectBottomNav } from "../../../components/shared/ProjectBottomNav";
 import { TechBadge } from "../../../components/shared/TechBadge";
 import { Breadcrumb } from "../../../components/shared/Breadcrumb";
+import { LinkedText } from "../../../components/shared/LinkedText";
 import { ReadingProgress } from "../../../components/client/ReadingProgress";
 import { LightboxModal } from "../../../components/client/LightboxModal";
 import { CaseStudySections } from "../../../components/shared/CaseStudySections";
@@ -56,7 +57,13 @@ export default async function CaseStudyDetailPage({
   const [repoOwner, repoName] = [parts[parts.length - 2], parts[parts.length - 1]];
   const commitRes = await githubAccessor({ repoOwner, repoName, maxCommits: 5 });
   const topCommit = commitRes.ok ? commitRes.data.commits[0] : null;
-  const credState = !commitRes.ok ? "error" : commitRes.data.commits.length === 0 ? "unavailable" : "success";
+  const credState = !commitRes.ok
+    ? commitRes.error.errorType === "repository_not_found"
+      ? "unavailable"
+      : "error"
+    : commitRes.data.commits.length === 0
+      ? "unavailable"
+      : "success";
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6 min-w-0">
@@ -76,12 +83,12 @@ export default async function CaseStudyDetailPage({
           {study.title}
         </h1>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-3xl leading-relaxed">
-          {study.summary}
+          <LinkedText text={study.summary} />
         </p>
         {study.role_and_responsibilities && (
           <div className="mt-2.5 pl-3 py-0.5 border-l-2 border-accent-primary text-xs text-text-secondary">
             <span className="font-semibold text-text-primary">Role &amp; Responsibilities: </span>
-            <span>{study.role_and_responsibilities}</span>
+            <span><LinkedText text={study.role_and_responsibilities} /></span>
           </div>
         )}
         <div className="flex flex-wrap items-center gap-1.5 mt-3">
