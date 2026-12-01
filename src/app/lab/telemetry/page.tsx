@@ -25,9 +25,6 @@ export default async function LabTelemetryPage() {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Lab", href: "/lab" }, { label: "Edge Telemetry" }]} />
 
       <header>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-structural)] mb-3">
-          <span>Edge Telemetry</span>
-        </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
           Edge Telemetry &amp; Latency
         </h1>

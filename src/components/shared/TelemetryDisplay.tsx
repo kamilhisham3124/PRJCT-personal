@@ -6,6 +6,7 @@ import {
   PhosphorHardDrives,
   PhosphorWarningCircle,
 } from "../icons";
+import { LinkedText } from "./LinkedText";
 
 export interface TelemetryDisplayProps {
   data?: VercelTelemetryResponse;
@@ -115,7 +116,7 @@ export function TelemetryDisplay({
       )}
 
       <p className="text-[10px] font-mono text-[var(--text-secondary)] pt-2.5 mt-2.5 border-t border-[var(--border-structural)]">
-        Simulated telemetry based on Vercel deployment benchmarks and static asset analysis.
+        <LinkedText text="Simulated telemetry based on Vercel deployment benchmarks and static asset analysis." />
       </p>
     </div>
   );

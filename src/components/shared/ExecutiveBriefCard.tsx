@@ -1,6 +1,7 @@
 import React from "react";
 import type { CaseStudyContent } from "../../lib/validators/contentValidator";
 import { PhosphorLightning } from "../icons";
+import { LinkedText } from "./LinkedText";
 
 export function ExecutiveBriefCard({ study }: { study: CaseStudyContent }) {
   const topMetric = study.verifiable_metrics?.[0];
@@ -14,10 +15,9 @@ export function ExecutiveBriefCard({ study }: { study: CaseStudyContent }) {
         <div className="flex items-center gap-2">
           <PhosphorLightning className="w-4 h-4 text-fg-accent shrink-0" />
           <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-text-primary">
-            Executive Brief &bull; 30-Second Summary
+            Technical Summary
           </h2>
         </div>
-        <span className="text-[11px] font-mono text-fg-accent font-medium">Recruiter Overview</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -27,7 +27,7 @@ export function ExecutiveBriefCard({ study }: { study: CaseStudyContent }) {
               Constraint &amp; Problem
             </span>
             <p className="text-[var(--text-primary)] leading-relaxed">
-              {study.problem_statement}
+              <LinkedText text={study.problem_statement} />
             </p>
           </div>
         )}
@@ -38,7 +38,7 @@ export function ExecutiveBriefCard({ study }: { study: CaseStudyContent }) {
               Engineered Solution
             </span>
             <p className="text-[var(--text-primary)] leading-relaxed">
-              {study.architecture_overview}
+              <LinkedText text={study.architecture_overview} />
             </p>
           </div>
         )}

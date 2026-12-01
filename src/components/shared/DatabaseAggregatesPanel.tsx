@@ -2,6 +2,7 @@ import React from "react";
 import { PhosphorDatabase } from "../icons";
 import type { TelemetryAggregateItem } from "../../lib/accessors/supabaseAccessor";
 import { formatAbsoluteTimestamp } from "../../lib/utils/formatDate";
+import { LinkedText } from "./LinkedText";
 
 export function DatabaseAggregatesPanel({
   aggregates,
@@ -40,12 +41,12 @@ export function DatabaseAggregatesPanel({
             <span>Supabase Metric Storage Standby</span>
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Upstream Supabase analytics synchronization is operating in offline standby mode. Simulated benchmark latency metrics and regional node topology remain actively computed.
+            <LinkedText text="Upstream Supabase analytics synchronization is operating in offline standby mode. Simulated benchmark latency metrics and regional node topology remain actively computed." />
           </p>
           <dl className="pt-2.5 border-t border-[var(--border-structural)] flex flex-col gap-1.5 text-[11px] font-mono">
             <div className="text-[var(--text-muted)]">
               <dt className="inline">Source: </dt>
-              <dd className="inline">PostgreSQL pg_stat_statements</dd>
+              <dd className="inline"><LinkedText text="PostgreSQL pg_stat_statements" /></dd>
             </div>
             <div className="text-status-success-fg">
               <dt className="inline">Edge Probes: </dt>

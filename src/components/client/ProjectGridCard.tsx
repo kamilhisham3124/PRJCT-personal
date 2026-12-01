@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PhosphorArrowRight, PhosphorShieldCheck } from "../icons";
 import { TechBadge } from "../shared/TechBadge";
+import { LinkedText } from "../shared/LinkedText";
 import type { CaseStudyItem } from "./ProjectCatalog";
 import { formatMonthYear } from "../../lib/utils/formatDate";
 import {
@@ -28,7 +29,7 @@ export function ProjectGridCard({ study }: { study: CaseStudyItem }) {
             alt={study.title}
             fill
             sizes="(max-width: 768px) 100vw, 500px"
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="object-cover"
           />
         </Link>
         <div className="flex items-center justify-between pb-2 mb-3 border-b border-border-structural">
@@ -42,7 +43,9 @@ export function ProjectGridCard({ study }: { study: CaseStudyItem }) {
         <h2 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors">
           <Link href={`/work/${study.slug}`}>{study.title}</Link>
         </h2>
-        <p className="text-sm text-text-secondary mb-4 leading-relaxed line-clamp-2">{study.summary}</p>
+        <p className="text-sm text-text-secondary mb-4 leading-relaxed line-clamp-2">
+          <LinkedText text={study.summary} />
+        </p>
         <div className="flex flex-wrap gap-1.5 mb-4">
           {study.tech_stack.map((tech) => (
             <TechBadge key={tech} name={tech} />
