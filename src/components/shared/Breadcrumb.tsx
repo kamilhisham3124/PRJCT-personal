@@ -25,7 +25,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                   {item.label}
                 </span>
               ) : (
-                <Link href={item.href} className="hover:text-fg-accent transition-colors hover:underline shrink-0">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 px-1.5 -my-2 -mx-1.5 hover:text-fg-accent transition-colors hover:underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-brand rounded">
                   {item.label}
                 </Link>
               )}

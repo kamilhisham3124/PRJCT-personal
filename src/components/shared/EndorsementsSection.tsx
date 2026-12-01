@@ -31,7 +31,7 @@ export function EndorsementsSection() {
               Direct technical references from engineering leads at Clovion Tech Solutions Pvt. Ltd. confirming REST API delivery, PostgreSQL schema design, and Git collaboration are available.
             </p>
           </div>
-          <span className="text-[11px] font-mono text-text-muted">
+          <span className="text-[11px] font-mono text-text-secondary font-medium">
             Clovion Tech Solutions &bull; Nagercoil, India
           </span>
         </SurfaceCard>
@@ -48,7 +48,7 @@ export function EndorsementsSection() {
               Academic credentials, coursework evaluations, and degree verification from the Department of Computer Science &amp; Engineering at PET Engineering College are fully documented.
             </p>
           </div>
-          <span className="text-[11px] font-mono text-text-muted">
+          <span className="text-[11px] font-mono text-text-secondary font-medium">
             PET Engineering College &bull; CGPA: 8.0/10
           </span>
         </SurfaceCard>

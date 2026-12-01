@@ -66,7 +66,7 @@ export function ProjectCatalog({ caseStudies }: { caseStudies: CaseStudyItem[] }
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded ${isActive ? "bg-surface-elevated text-fg-accent font-semibold" : "bg-surface-primary text-text-muted"}`}>
+                <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded ${isActive ? "bg-surface-elevated text-fg-accent font-semibold" : "bg-surface-primary text-text-secondary font-medium"}`}>
                   {count}
                 </span>
               </button>
@@ -79,7 +79,7 @@ export function ProjectCatalog({ caseStudies }: { caseStudies: CaseStudyItem[] }
             {countCopy}
           </span>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[11px] font-mono text-text-muted hidden sm:inline">View:</span>
+            <span className="text-[11px] font-mono text-text-secondary font-medium hidden sm:inline">View:</span>
             <div className="flex items-center rounded-lg border border-border-structural bg-surface-secondary p-0.5 shrink-0" role="group" aria-label="Layout switcher">
               <button type="button" onClick={() => setViewMode("grid")} aria-label="Grid layout" aria-pressed={viewMode === "grid"} className={`p-2.5 rounded min-h-[44px] min-w-[44px] inline-flex items-center justify-center transition-colors ${viewMode === "grid" ? "bg-surface-elevated text-fg-accent border border-accent-border shadow-card" : "text-text-secondary hover:text-text-primary border border-transparent"}`}>
                 <PhosphorSquaresFour className="w-4 h-4 shrink-0" aria-hidden="true" />

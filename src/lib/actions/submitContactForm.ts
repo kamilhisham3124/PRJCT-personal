@@ -16,7 +16,7 @@ export async function submitContactForm(
           email: formData.get("email")?.toString() || "",
           subject: formData.get("subject")?.toString() || undefined,
           services: formData.getAll("services").map((s) => s.toString()),
-          preferredContact: (formData.get("preferredContact")?.toString() || "email") as "email" | "phone" | "other",
+          preferredContact: (formData.get("preferredContact")?.toString() || "email") as "email" | "phone",
           message: formData.get("message")?.toString() || "",
           hp_website: formData.get("hp_website")?.toString() || undefined,
           durationMs: formData.get("durationMs") ? Number(formData.get("durationMs")) : undefined,

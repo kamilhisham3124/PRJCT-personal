@@ -85,7 +85,7 @@ export default async function CaseStudyDetailPage({
           </div>
         )}
         <div className="flex flex-wrap items-center gap-1.5 mt-3">
-          <span className="text-[11px] font-mono text-text-muted uppercase tracking-wider mr-1">Stack:</span>
+          <span className="text-[11px] font-mono text-text-secondary font-medium uppercase tracking-wider mr-1">Stack:</span>
           {study.tech_stack.map((tech) => (
             <TechBadge key={tech} name={tech} size="sm" />
           ))}

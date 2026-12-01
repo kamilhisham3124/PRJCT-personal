@@ -1,10 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import { vercelTelemetryAccessor, getTelemetryHistory } from "../../../lib/accessors/vercelTelemetryAccessor";
-import { supabaseReadAggregate } from "../../../lib/accessors/supabaseAccessor";
 import { TelemetryDisplay } from "../../../components/shared/TelemetryDisplay";
 import { Breadcrumb } from "../../../components/shared/Breadcrumb";
-import { DatabaseAggregatesPanel } from "../../../components/shared/DatabaseAggregatesPanel";
 import { TelemetrySamplesPanel } from "../../../components/shared/TelemetrySamplesPanel";
 
 export const revalidate = 60;
@@ -17,12 +15,10 @@ export const metadata: Metadata = {
 export default async function LabTelemetryPage() {
   const telemetryRes = await vercelTelemetryAccessor({ metricSet: "edge_latency", windowMinutes: 60 });
   const historyRes = await getTelemetryHistory(1440);
-  const aggregateRes = await supabaseReadAggregate();
 
   const isSuccess = telemetryRes.ok;
   const currentData = isSuccess ? telemetryRes.data : undefined;
   const historyPoints = historyRes.ok ? historyRes.data : [];
-  const aggregates = aggregateRes.ok ? aggregateRes.data : [];
 
   return (
     <div className="flex flex-col gap-6 sm:gap-8 min-w-0">
@@ -43,8 +39,6 @@ export default async function LabTelemetryPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start min-w-0">
         <div className="lg:col-span-8 flex flex-col gap-6 min-w-0">
           <TelemetrySamplesPanel points={historyPoints.slice(-8)} />
-
-          <DatabaseAggregatesPanel aggregates={aggregates} />
         </div>
 
         <aside className="lg:col-span-4 flex flex-col gap-6 min-w-0">

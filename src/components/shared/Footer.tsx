@@ -7,7 +7,6 @@ import {
   PhosphorCheckCircle,
 } from "../icons";
 import { BackToTopButton } from "../client/BackToTopButton";
-import { QuickDrawerTrigger } from "../client/QuickDrawerTrigger";
 import { MAIN_NAV_ITEMS } from "../../lib/utils/navigation";
 
 export function Footer() {
@@ -38,7 +37,6 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
-            <QuickDrawerTrigger className="col-span-2 sm:col-span-1 text-text-secondary hover:text-fg-accent hover:underline transition-colors min-h-[44px] inline-flex items-center gap-1.5 whitespace-nowrap justify-self-start" />
           </nav>
 
           <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-1 sm:justify-end shrink-0">

@@ -46,7 +46,7 @@ export function ProjectListCard({ study }: { study: CaseStudyItem }) {
           </div>
           <Link
             href={`/work/${study.slug}`}
-            className="text-sm sm:text-base font-semibold text-text-primary hover:text-fg-accent hover:underline transition-colors leading-snug"
+            className="text-sm sm:text-base font-semibold text-text-primary hover:text-fg-accent hover:underline transition-colors leading-snug inline-flex items-center min-h-[44px] py-1"
           >
             {study.title}
           </Link>
@@ -67,7 +67,7 @@ export function ProjectListCard({ study }: { study: CaseStudyItem }) {
       </div>
 
       <div className="flex items-center justify-between gap-2 pt-2 border-t border-border-structural text-xs">
-        <span className="text-[11px] font-mono text-text-muted whitespace-nowrap shrink-0">
+        <span className="text-[11px] font-mono text-text-secondary font-medium whitespace-nowrap shrink-0">
           {formattedDate}
         </span>
         <Link

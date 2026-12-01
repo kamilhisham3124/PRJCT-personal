@@ -5,7 +5,7 @@ export const ContactFormInputSchema = z.object({
   email: z.string().email("A valid email address is required"),
   subject: z.string().max(120).optional(),
   services: z.array(z.string()).optional(),
-  preferredContact: z.enum(["email", "phone", "other"]).optional(),
+  preferredContact: z.enum(["email", "phone"]).optional(),
   message: z.string().min(10, "Message must be at least 10 characters").max(2000, "Message must not exceed 2000 characters"),
   hp_website: z.string().max(100).optional(),
   durationMs: z.number().optional(),

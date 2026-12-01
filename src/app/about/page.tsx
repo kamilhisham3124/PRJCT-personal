@@ -9,7 +9,6 @@ import { ExperienceTimeline } from "../../components/shared/ExperienceTimeline";
 import { ServicesSection } from "../../components/shared/ServicesSection";
 import { EndorsementsSection } from "../../components/shared/EndorsementsSection";
 import { TechBadge } from "../../components/shared/TechBadge";
-import { Accordion } from "../../components/client/Accordion";
 import { PhosphorArrowRight } from "../../components/icons";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
 import { formatMonthYear } from "../../lib/utils/formatDate";
@@ -20,27 +19,6 @@ export const metadata: Metadata = {
   title: "About",
   description: "Background, work experience, education, and technical skills of Kamil Hisham.",
 };
-
-const ABOUT_FAQS = [
-  {
-    id: "roles",
-    title: "What types of engineering roles are you targeting?",
-    content: (
-      <p>
-        Full-time Software Engineer positions specializing in Python, Django REST Framework, relational database schema architecture, and dependable web applications.
-      </p>
-    ),
-  },
-  {
-    id: "schema",
-    title: "What is your approach to schema design and API contracts?",
-    content: (
-      <p>
-        I design schemas to Third Normal Form (3NF), enforce strict foreign key constraints and transactional boundaries, and define typed contracts for all external and client-server boundaries.
-      </p>
-    ),
-  },
-];
 
 export default function AboutPage() {
   const resume = getResumeContent();
@@ -107,14 +85,6 @@ export default function AboutPage() {
       {/* Core Engineering Competencies */}
       <ServicesSection />
 
-      {/* Technical FAQ Accordion */}
-      <section className="flex flex-col gap-3">
-        <h2 className="text-base font-semibold text-[var(--text-primary)] pb-2 border-b border-[var(--border-structural)]">
-          Frequently Asked Questions
-        </h2>
-        <Accordion items={ABOUT_FAQS} />
-      </section>
-
       {/* Engineering References & Verification */}
       <EndorsementsSection />
 
@@ -127,7 +97,7 @@ export default function AboutPage() {
           Built toward WCAG 2.2 AA practices, featuring high-contrast typography,
           keyboard operability, screen reader live announcements, and support for reduced motion preferences.
         </p>
-        <p className="text-[11px] font-mono text-text-muted leading-relaxed max-w-3xl">
+        <p className="text-[11px] font-mono text-text-secondary font-medium leading-relaxed max-w-3xl">
           WCAG 2.2 AA is a design target. Accessibility is validated through manual keyboard testing and automated checks during development.
         </p>
       </section>

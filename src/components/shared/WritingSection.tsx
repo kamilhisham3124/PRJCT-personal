@@ -47,7 +47,7 @@ export function WritingSection() {
             className={`py-3 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 ${idx === 0 ? "border-t-0 pt-1" : ""}`}
           >
             <div className="flex flex-col gap-1 max-w-xl">
-              <div className="flex items-center gap-2 text-[11px] font-mono text-text-muted">
+              <div className="flex items-center gap-2 text-[11px] font-mono text-text-secondary font-medium">
                 <span>{formatMonthYear(item.date)}</span>
                 <span>&bull;</span>
                 <span>{item.readingTime}</span>
