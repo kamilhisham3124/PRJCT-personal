@@ -9,6 +9,7 @@ import { ExperienceTimeline } from "../../components/shared/ExperienceTimeline";
 import { ServicesSection } from "../../components/shared/ServicesSection";
 import { EndorsementsSection } from "../../components/shared/EndorsementsSection";
 import { TechBadge } from "../../components/shared/TechBadge";
+import { LinkedText } from "../../components/shared/LinkedText";
 import { PhosphorArrowRight } from "../../components/icons";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
 import { formatMonthYear } from "../../lib/utils/formatDate";
@@ -22,20 +23,37 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const resume = getResumeContent();
+  const educationLine = `${resume.education.institution}, ${resume.education.location}`;
 
   return (
     <div className="flex flex-col gap-4 sm:gap-7 min-w-0">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+          {resume.name}
+        </h1>
+        <p className="text-xs sm:text-sm font-mono text-fg-accent">
+          Software Engineer
+        </p>
+      </div>
+
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-      <header className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3.5 sm:gap-6 pb-4 sm:pb-6 border-b border-[var(--border-structural)]">
-        <div className="flex flex-col items-start gap-2.5 sm:gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-structural)]">
-            <span>About Me</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-            {resume.name}
-          </h1>
+
+      <header className="flex flex-col md:flex-row items-center md:items-center justify-between gap-5 sm:gap-6 pb-5 sm:pb-6 border-b border-[var(--border-structural)]">
+        <div className="relative w-3/4 max-w-[280px] sm:max-w-[360px] md:w-44 md:max-w-none aspect-square rounded-2xl overflow-hidden border border-[var(--border-structural)] shadow-card shrink-0 md:order-2">
+          <Image
+            src="/images/avatar.jpg"
+            alt={resume.name}
+            width={360}
+            height={360}
+            loading="eager"
+            sizes="(max-width: 767px) 75vw, 176px"
+            className="w-full h-full object-cover object-top"
+          />
+        </div>
+
+        <div className="flex flex-col items-start gap-2.5 sm:gap-3 w-full md:flex-1 md:order-1">
           <p className="text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            {resume.persona_statement}
+            <LinkedText text={resume.persona_statement} />
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <ResumeMenuButton />
@@ -45,16 +63,9 @@ export default function AboutPage() {
             </Link>
           </div>
         </div>
-
-        <div className="relative w-24 h-24 sm:w-36 sm:h-36 rounded-2xl overflow-hidden border border-[var(--border-structural)] shadow-card shrink-0 self-center md:self-auto">
-          <Image src="/images/avatar.jpg" alt={resume.name} width={144} height={144} loading="eager" className="w-full h-full object-cover object-center" />
-        </div>
       </header>
 
-      {/* Key Engineering Metrics */}
       <AboutStats />
-
-      {/* Experience Timeline */}
       <ExperienceTimeline entries={resume.experience_entries} />
 
       {/* Education & Skills */}
@@ -63,7 +74,9 @@ export default function AboutPage() {
           <h2 className="text-sm font-semibold text-[var(--text-primary)]">Education</h2>
           <dl className="space-y-1 text-sm">
             <dt className="font-medium text-[var(--text-primary)]">{resume.education.degree}</dt>
-            <dd className="text-[var(--text-secondary)]">{resume.education.institution}, {resume.education.location}</dd>
+            <dd className="text-[var(--text-secondary)] leading-relaxed">
+              <LinkedText text={educationLine} />
+            </dd>
             <dd className="pt-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono bg-status-success-bg text-status-success-fg border border-status-success-border">
                 Graduated: {formatMonthYear(resume.education.graduation_date)} | CGPA: {resume.education.cgpa}
@@ -74,7 +87,7 @@ export default function AboutPage() {
 
         <section className="flex flex-col gap-3">
           <h2 className="text-sm font-semibold text-[var(--text-primary)]">Skills &amp; Technologies</h2>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {resume.skills.map((skill) => (
               <TechBadge key={skill} name={skill} />
             ))}
@@ -82,13 +95,9 @@ export default function AboutPage() {
         </section>
       </div>
 
-      {/* Core Engineering Competencies */}
       <ServicesSection />
-
-      {/* Engineering References & Verification */}
       <EndorsementsSection />
 
-      {/* Accessibility & Standards */}
       <section className="border-l-2 border-status-success pl-3.5 py-0.5 space-y-1.5">
         <h3 className="text-xs font-semibold text-status-success-fg">
           Accessibility &amp; Standards Target
