@@ -1,4 +1,5 @@
 import React from "react";
+import { LinkedText } from "./LinkedText";
 
 const STATS = [
   { value: "3NF", label: "Relational Schema", sub: "Strict PostgreSQL normalization" },
@@ -22,7 +23,7 @@ export function AboutStats() {
             {stat.label}
           </span>
           <span className="text-[11px] text-[var(--text-secondary)] leading-tight">
-            {stat.sub}
+            <LinkedText text={stat.sub} />
           </span>
         </div>
       ))}

@@ -4,6 +4,7 @@ import { getAllCaseStudies } from "../../content";
 import { githubAccessor } from "../../lib/accessors/githubAccessor";
 import { ProjectCatalog } from "../../components/client/ProjectCatalog";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { LinkedText } from "../../components/shared/LinkedText";
 
 export const dynamic = "force-static";
 
@@ -30,15 +31,11 @@ export default async function WorkPage() {
     <div className="flex flex-col gap-6">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Work" }]} />
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-structural)] mb-3">
-          <span>Selected Work</span>
-        </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
           Case Studies &amp; Projects
         </h1>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed mt-2">
-          Production-tested web applications and REST APIs built with Python, Django,
-          PostgreSQL, and SQLite, featuring normalized relational schemas and role-based access.
+          <LinkedText text="Production-tested web applications and REST APIs built with Python, Django, PostgreSQL, and SQLite, featuring normalized relational schemas and role-based access." />
         </p>
       </div>
 

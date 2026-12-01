@@ -3,6 +3,7 @@ import { CodeSnippet } from "../client/CodeSnippet";
 import { DataTable } from "./DataTable";
 import { Accordion } from "../client/Accordion";
 import { Tooltip } from "../client/Tooltip";
+import { LinkedText } from "./LinkedText";
 import type { CaseStudyContent } from "../../lib/validators/contentValidator";
 
 export function CaseStudySections({ study }: { study: CaseStudyContent }) {
@@ -23,8 +24,7 @@ export function CaseStudySections({ study }: { study: CaseStudyContent }) {
       title: "Architecture & Standards",
       content: (
         <p>
-          {study.architecture_standards ||
-            "Engineered with clear module boundaries and deterministic server-side input validation."}
+          <LinkedText text={study.architecture_standards || "Engineered with clear module boundaries and deterministic server-side input validation."} />
         </p>
       ),
     },
@@ -33,8 +33,7 @@ export function CaseStudySections({ study }: { study: CaseStudyContent }) {
       title: "Relational Schema Guarantees",
       content: (
         <p>
-          {study.schema_guarantees ||
-            "Enforces explicit foreign key integrity and atomic transaction boundaries."}
+          <LinkedText text={study.schema_guarantees || "Enforces explicit foreign key integrity and atomic transaction boundaries."} />
         </p>
       ),
     },
@@ -47,7 +46,7 @@ export function CaseStudySections({ study }: { study: CaseStudyContent }) {
           01. Context &amp; Problem
         </h2>
         <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-          {study.problem_narrative || study.summary}
+          <LinkedText text={study.problem_narrative || study.summary} />
         </p>
       </section>
 
@@ -56,7 +55,7 @@ export function CaseStudySections({ study }: { study: CaseStudyContent }) {
           02. Architecture &amp; Implementation
         </h2>
         <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-          {study.architecture_narrative || study.role_and_responsibilities}
+          <LinkedText text={study.architecture_narrative || study.role_and_responsibilities || ""} />
         </p>
         <div className="mt-1">
           <CodeSnippet code={sampleCode} language="python" filename={`${study.slug}_service.py`} />
@@ -67,7 +66,9 @@ export function CaseStudySections({ study }: { study: CaseStudyContent }) {
         <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
           03. Database Schema &amp; Data Integrity
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{study.database_design}</p>
+        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+          <LinkedText text={study.database_design || ""} />
+        </p>
         {study.slug === "employee-task-management" ? (
           <p className="text-xs text-[var(--text-secondary)]">
             Architecture leverages <Tooltip text="Role-Based Access Control">RBAC</Tooltip> and <Tooltip text="Third Normal Form">3NF</Tooltip> normalization.

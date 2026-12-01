@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { TelemetryWidget } from "../../components/server/TelemetryWidget";
 import { PhosphorArrowRight, PhosphorCheck } from "../../components/icons";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { LinkedText } from "../../components/shared/LinkedText";
 
 export const dynamic = "force-dynamic";
 
@@ -18,9 +19,6 @@ export default function LabIndexPage() {
     <div className="flex flex-col gap-8">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Lab" }]} />
       <header>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-structural)] mb-3">
-          <span>Lab Demos</span>
-        </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
           Engineering Lab &amp; Demos
         </h1>
@@ -43,23 +41,19 @@ export default function LabIndexPage() {
                 alt="Component Composition Sandbox"
                 fill
                 sizes="(max-width: 768px) 100vw, 500px"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-cover"
               />
-            </div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-fg-accent font-medium mb-2">
-              Demo 01 &bull; State Management
             </div>
             <h2 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors">
               Interactive Component Canvas
             </h2>
             <p className="text-sm text-text-secondary mb-4 leading-relaxed">
-              Client-isolated architecture sandbox with Zustand state management.
-              Toggle between Grid, Stack, and Split layouts with zero server round trips.
+              <LinkedText text="Client-isolated architecture sandbox with Zustand state management. Toggle between Grid, Stack, and Split layouts with zero server round trips." />
             </p>
             <div className="space-y-1.5 mb-6">
               {[
-                "Sub-50ms instantaneous layout transitions",
-                "Capped history buffer preventing memory bloat",
+                "Synchronous client-side layout transitions",
+                "Capped history buffer preventing unbounded state growth",
                 "Offline-capable state architecture",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-2 text-xs text-text-secondary">
@@ -86,11 +80,8 @@ export default function LabIndexPage() {
                 alt="Edge Telemetry Snapshot"
                 fill
                 sizes="(max-width: 768px) 100vw, 500px"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-cover"
               />
-            </div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-fg-accent font-medium mb-2">
-              Demo 02 &bull; Edge Metrics
             </div>
             <h2 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors">
               Edge Telemetry Snapshot

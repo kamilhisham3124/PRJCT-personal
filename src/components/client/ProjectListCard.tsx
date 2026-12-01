@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { PhosphorArrowRight, PhosphorShieldCheck } from "../icons";
 import { TechBadge } from "../shared/TechBadge";
+import { LinkedText } from "../shared/LinkedText";
 import type { CaseStudyItem } from "./ProjectCatalog";
 import { formatMonthYear } from "../../lib/utils/formatDate";
 import {
@@ -51,13 +52,13 @@ export function ProjectListCard({ study }: { study: CaseStudyItem }) {
             {study.title}
           </Link>
           <p className="hidden sm:block text-xs text-text-secondary leading-relaxed line-clamp-2">
-            {study.summary}
+            <LinkedText text={study.summary} />
           </p>
         </div>
       </div>
 
       <p className="sm:hidden text-xs text-text-secondary leading-relaxed line-clamp-2 min-w-0">
-        {study.summary}
+        <LinkedText text={study.summary} />
       </p>
 
       <div className="flex flex-wrap gap-1 min-w-0">

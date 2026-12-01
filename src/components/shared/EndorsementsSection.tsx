@@ -5,6 +5,7 @@ import {
   PhosphorArrowUpRight,
 } from "../icons";
 import { SurfaceCard } from "./SurfaceCard";
+import { LinkedText } from "./LinkedText";
 
 export function EndorsementsSection() {
   return (
@@ -28,11 +29,11 @@ export function EndorsementsSection() {
               </h3>
             </div>
             <p className="text-xs text-text-secondary leading-relaxed mb-1.5">
-              Direct technical references from engineering leads at Clovion Tech Solutions Pvt. Ltd. confirming REST API delivery, PostgreSQL schema design, and Git collaboration are available.
+              <LinkedText text="Direct technical references from engineering leads at Clovion Tech Solutions Pvt. Ltd. confirming REST API delivery, PostgreSQL schema design, and Git collaboration are available." />
             </p>
           </div>
           <span className="text-[11px] font-mono text-text-secondary font-medium">
-            Clovion Tech Solutions &bull; Nagercoil, India
+            <LinkedText text="Clovion Tech Solutions" /> &bull; Nagercoil, India
           </span>
         </SurfaceCard>
 
@@ -45,11 +46,11 @@ export function EndorsementsSection() {
               </h3>
             </div>
             <p className="text-xs text-text-secondary leading-relaxed mb-1.5">
-              Academic credentials, coursework evaluations, and degree verification from the Department of Computer Science &amp; Engineering at PET Engineering College are fully documented.
+              <LinkedText text="Academic credentials, coursework evaluations, and degree verification under Anna University Chennai (PET Engineering College, Department of Computer Science & Engineering) are fully documented." />
             </p>
           </div>
           <span className="text-[11px] font-mono text-text-secondary font-medium">
-            PET Engineering College &bull; CGPA: 8.0/10
+            <LinkedText text="Anna University Chennai (PET Engineering College)" /> &bull; CGPA: 8.0/10
           </span>
         </SurfaceCard>
       </div>
