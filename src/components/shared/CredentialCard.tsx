@@ -55,12 +55,12 @@ export function CredentialCard({
 
   if (state === "unavailable") {
     return (
-      <div className="linkhunt-card p-5">
+      <div className="linkhunt-card p-4 sm:p-5">
         <div className="text-xs font-mono font-medium text-[var(--text-secondary)] mb-1">
           Repository Commit History
         </div>
-        <p className="text-xs text-[var(--text-secondary)]">
-          No public commits found in this repository.
+        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          No public commit history is currently published for this repository on GitHub.
         </p>
       </div>
     );
