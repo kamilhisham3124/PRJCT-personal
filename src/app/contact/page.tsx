@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
 import { ContactForm } from "../../components/client/ContactForm";
-import { CopyEmailButton } from "../../components/client/CopyEmailButton";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
 import { getResumeContent } from "../../content";
 import {
@@ -21,14 +20,12 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const resume = getResumeContent();
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(resume.contact.email)}`;
 
   return (
     <div className="flex flex-col gap-5 sm:gap-8">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
       <header>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-structural)] mb-3">
-          <span>Contact</span>
-        </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
           Contact &amp; Inquiries
         </h1>
@@ -39,7 +36,7 @@ export default function ContactPage() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 items-start min-w-0">
-        <ContactForm />
+        <ContactForm recipientEmail={resume.contact.email} />
 
         <div className="flex flex-col gap-4 sm:gap-6 min-w-0">
           <section className="linkhunt-card p-4 sm:p-6 min-w-0">
@@ -51,13 +48,25 @@ export default function ContactPage() {
                 <div className="flex items-center gap-3 min-w-0">
                   <PhosphorEnvelopeSimple className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
                   <div className="min-w-0">
-                    <span className="text-[11px] font-mono text-text-secondary block">Email</span>
-                    <a href={`mailto:${resume.contact.email}`} className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors inline-flex items-center min-h-[44px] py-1 text-xs sm:text-sm break-all">
+                    <span className="text-[11px] font-mono text-text-secondary block">Email (Gmail)</span>
+                    <a
+                      href={gmailComposeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Compose email to ${resume.contact.email} in Gmail (opens in a new tab)`}
+                      className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors inline-flex items-center min-h-[44px] py-1 text-xs sm:text-sm break-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
+                    >
                       {resume.contact.email}
                     </a>
                   </div>
                 </div>
-                <CopyEmailButton email={resume.contact.email} className="self-start sm:self-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-[var(--border-structural)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-highlight)] transition-colors min-h-[44px]" />
+                <a
+                  href={`mailto:${resume.contact.email}`}
+                  aria-label={`Open default mail client to email ${resume.contact.email}`}
+                  className="self-start sm:self-auto shrink-0 inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-[var(--border-structural)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-fg-accent hover:border-[var(--border-highlight)] transition-colors min-h-[44px]"
+                >
+                  Mail app
+                </a>
               </div>
 
               <div className="flex items-center gap-3 min-w-0">

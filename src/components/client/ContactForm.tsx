@@ -7,23 +7,16 @@ import { PhosphorPaperPlaneTilt, PhosphorCheckCircle, PhosphorWarningCircle, Pho
 function FieldError({ id, msg }: { id: string; msg?: string }) {
   if (!msg) return null;
   return (
-    <p id={id} className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-status-error-fg">
+    <p id={id} role="alert" className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-status-error-fg">
       <PhosphorWarningCircle className="w-3.5 h-3.5 shrink-0" filled />
       <span>{msg}</span>
     </p>
   );
 }
 
-const SERVICES = ["REST API Architecture", "Database Normalization", "Next.js Full-Stack", "Code Review & Audit"];
-const CONTACT_METHODS = [
-  { id: "pref-email", value: "email", label: "Email" },
-  { id: "pref-phone", value: "phone", label: "Phone / WhatsApp" },
-];
-
-export function ContactForm() {
+export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
   const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error" | "validation-error">("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [preferredContact, setPreferredContact] = useState("email");
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
   const [mountedAt] = useState(() => Date.now());
   const [lastPayload, setLastPayload] = useState<{ subject: string; message: string } | null>(null);
@@ -34,12 +27,18 @@ export function ContactForm() {
     setFieldErrors({});
     const formData = new FormData(e.currentTarget);
     formData.append("durationMs", String(Date.now() - mountedAt));
-    setLastPayload({ subject: formData.get("subject")?.toString() || "Engineering Inquiry", message: formData.get("message")?.toString() || "" });
+    setLastPayload({
+      subject: formData.get("subject")?.toString() || "Engineering Inquiry",
+      message: formData.get("message")?.toString() || "",
+    });
     const result = await submitContactForm(formData);
     if (result.status === "validation-error") {
+      const errs = result.fieldErrors || {};
       setFormState("validation-error");
-      setFieldErrors(result.fieldErrors || {});
-      setLiveAnnouncement("Please check the form for errors.");
+      setFieldErrors(errs);
+      const firstKey = ["name", "email", "message"].find((k) => errs[k]);
+      if (firstKey) document.getElementById(`field-${firstKey}`)?.focus();
+      setLiveAnnouncement("Please check the highlighted form fields for errors.");
     } else if (result.status === "server-error") {
       setFormState("error");
       setLiveAnnouncement("Service unreachable. Please use the direct email link.");
@@ -49,29 +48,34 @@ export function ContactForm() {
     }
   };
 
+  const draftSubject = encodeURIComponent(lastPayload?.subject || "Engineering Inquiry");
+  const draftBody = encodeURIComponent(lastPayload?.message || "");
+  const gmailDraftHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${draftSubject}&body=${draftBody}`;
+  const mailtoDraftHref = `mailto:${recipientEmail}?subject=${draftSubject}&body=${draftBody}`;
+
   return (
     <form onSubmit={handleSubmit} noValidate className="linkhunt-card p-4 sm:p-6 flex flex-col gap-4 w-full min-w-0">
       <div className="border-b border-border-structural pb-3">
-        <h2 className="text-xs font-mono font-medium uppercase tracking-wider text-fg-accent">Inquiry Form</h2>
-        <p className="text-base font-semibold text-text-primary mt-1">Send a direct message</p>
+        <h2 className="text-base font-semibold text-text-primary">Send a direct message</h2>
+        <p className="text-xs text-text-secondary mt-0.5">Fields marked with <span aria-hidden="true">*</span><span className="sr-only">an asterisk</span> are required.</p>
       </div>
 
       <div className="hidden" aria-hidden="true"><input name="hp_website" type="text" tabIndex={-1} autoComplete="off" /></div>
 
       <div className="min-w-0">
-        <label htmlFor="field-name" className="block text-xs font-medium text-text-secondary mb-1">Full Name</label>
-        <input id="field-name" name="name" type="text" required maxLength={100} placeholder="Jane Doe" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "err-name" : undefined} className="portfolio-input placeholder:text-text-muted dark:placeholder:text-text-secondary px-3.5 py-2.5 text-sm min-h-[44px] w-full max-w-full" />
+        <label htmlFor="field-name" className="block text-xs font-medium text-text-secondary mb-1">Full Name <span aria-hidden="true" className="text-fg-accent">*</span></label>
+        <input id="field-name" name="name" type="text" required autoComplete="name" maxLength={100} placeholder="Your name" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "err-name" : undefined} className="portfolio-input placeholder:text-text-muted dark:placeholder:text-text-secondary px-3.5 py-2.5 text-sm min-h-[44px] w-full max-w-full" />
         <FieldError id="err-name" msg={fieldErrors.name} />
       </div>
 
       <div className="min-w-0">
-        <label htmlFor="field-email" className="block text-xs font-medium text-text-secondary mb-1">Email Address</label>
-        <input id="field-email" name="email" type="email" required placeholder="name@example.com" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "err-email" : undefined} className="portfolio-input placeholder:text-text-muted dark:placeholder:text-text-secondary px-3.5 py-2.5 text-sm min-h-[44px] w-full max-w-full" />
+        <label htmlFor="field-email" className="block text-xs font-medium text-text-secondary mb-1">Email Address <span aria-hidden="true" className="text-fg-accent">*</span></label>
+        <input id="field-email" name="email" type="email" required autoComplete="email" placeholder="name@example.com" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "err-email" : undefined} className="portfolio-input placeholder:text-text-muted dark:placeholder:text-text-secondary px-3.5 py-2.5 text-sm min-h-[44px] w-full max-w-full" />
         <FieldError id="err-email" msg={fieldErrors.email} />
       </div>
 
       <div className="min-w-0">
-        <label htmlFor="field-subject" className="block text-xs font-medium text-text-secondary mb-1">Inquiry Type</label>
+        <label htmlFor="field-subject" className="block text-xs font-medium text-text-secondary mb-1">Inquiry Type (Optional)</label>
         <select id="field-subject" name="subject" className="portfolio-input px-3.5 py-2.5 text-sm min-h-[44px] w-full max-w-full">
           <option value="Full-time Engineering Role">Full-time Engineering Role</option>
           <option value="Technical Collaboration">Technical Collaboration / Open Source</option>
@@ -81,35 +85,8 @@ export function ContactForm() {
       </div>
 
       <div className="min-w-0">
-        <span className="block text-xs font-medium text-text-secondary mb-1.5">Engineering Areas of Interest (Optional)</span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs min-w-0">
-          {SERVICES.map((svc) => (
-            <label key={svc} className="flex items-start gap-2.5 px-3 py-3 rounded-lg border border-control-border bg-surface-primary cursor-pointer hover:border-border-highlight min-h-[44px] min-w-0">
-              <input type="checkbox" name="services" value={svc} className="w-6 h-6 mt-0.5 rounded border-control-border accent-accent-primary shrink-0" />
-              <span className="text-text-primary leading-snug">{svc}</span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div className="min-w-0">
-        <span className="block text-xs font-medium text-text-secondary mb-1.5">Preferred Contact Method</span>
-        <div className="flex flex-col gap-2 text-xs min-w-0" role="radiogroup" aria-label="Preferred Contact Method">
-          {CONTACT_METHODS.map((item) => {
-            const isSelected = preferredContact === item.value;
-            return (
-              <label key={item.id} htmlFor={item.id} className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg border cursor-pointer transition-colors min-h-[44px] min-w-0 ${isSelected ? "border-accent-border bg-accent-subtle" : "border-control-border bg-surface-primary hover:border-border-highlight"}`}>
-                <input type="radio" id={item.id} name="preferredContact" value={item.value} checked={isSelected} onChange={() => setPreferredContact(item.value)} className="w-6 h-6 border-control-border accent-accent-primary shrink-0" />
-                <span className="text-text-primary leading-snug font-medium">{item.label}</span>
-              </label>
-            );
-          })}
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="field-message" className="block text-xs font-medium text-text-secondary mb-1">Message</label>
-        <textarea id="field-message" name="message" rows={3} required minLength={10} maxLength={2000} placeholder="Describe your project, role, or question (at least 10 characters)..." aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? "err-message" : undefined} className="portfolio-input placeholder:text-text-muted dark:placeholder:text-text-secondary p-3 text-sm resize-none" />
+        <label htmlFor="field-message" className="block text-xs font-medium text-text-secondary mb-1">Message <span aria-hidden="true" className="text-fg-accent">*</span></label>
+        <textarea id="field-message" name="message" rows={4} required minLength={10} maxLength={2000} placeholder="Describe the role, project, or question (at least 10 characters)..." aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? "err-message" : undefined} className="portfolio-input placeholder:text-text-muted dark:placeholder:text-text-secondary p-3 text-sm resize-none" />
         <FieldError id="err-message" msg={fieldErrors.message} />
       </div>
 
@@ -118,7 +95,7 @@ export function ContactForm() {
       </button>
 
       <p className="text-[11px] text-center text-text-secondary font-medium -mt-1">
-        Inquiries receive a response within 24&ndash;48 hours. Direct email copy available above.
+        Inquiries receive a response within 24 to 48 hours, or email directly via Gmail in the contact panel.
       </p>
 
       {formState === "success" && (
@@ -128,14 +105,15 @@ export function ContactForm() {
         </div>
       )}
       {formState === "error" && (
-        <div role="alert" className="p-3 bg-status-error-bg border border-status-error-border rounded-lg text-xs flex flex-col gap-2 text-status-error-fg">
+        <div role="alert" className="p-3 bg-status-error-bg border border-status-error-border rounded-lg text-xs flex flex-col gap-1.5 text-status-error-fg">
           <div className="flex items-center gap-2 font-medium">
             <PhosphorWarningCircle className="w-4 h-4 shrink-0" filled />
-            <span>Service unreachable. Your draft has been preserved:</span>
+            <span>Service unreachable. Send your preserved draft directly:</span>
           </div>
-          <a href={`mailto:kamil.hisham3124@gmail.com?subject=${encodeURIComponent(lastPayload?.subject || "Engineering Inquiry")}&body=${encodeURIComponent(lastPayload?.message || "")}`} className="inline-flex items-center gap-1 font-semibold underline min-h-[44px]">
-            <span>Send pre-filled draft via email client &rarr;</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={gmailDraftHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline min-h-[44px]">Compose in Gmail</a>
+            <a href={mailtoDraftHref} className="inline-flex items-center gap-1 font-medium underline min-h-[44px]">Default mail app</a>
+          </div>
         </div>
       )}
 
