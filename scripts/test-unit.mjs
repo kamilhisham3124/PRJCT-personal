@@ -18,6 +18,9 @@ const { GitHubAccessorResponseSchema, GitHubAccessorRequestSchema } = await impo
 const { AccessorErrorEnvelopeSchema } = await import(
   "../src/lib/validators/errorEnvelope.ts"
 );
+const { resolveBadgeEntity, tokenizeEntityText } = await import(
+  "../src/lib/utils/entityLinks.ts"
+);
 
 test("ContactFormInputSchema validates correct inputs", () => {
   const valid = {
@@ -147,4 +150,23 @@ test("GitHubAccessorRequestSchema validates accessor requests", () => {
   const req = { repoOwner: "kamilhisham3124", repoName: "PRJCT-personal", maxCommits: 5 };
   assert.equal(GitHubAccessorRequestSchema.safeParse(req).success, true);
   assert.equal(GitHubAccessorRequestSchema.safeParse({ repoOwner: "", repoName: "" }).success, false);
+});
+
+test("entityLinks resolves official websites and tokenizes composite strings without overlap", () => {
+  assert.equal(resolveBadgeEntity("Python")?.href, "https://www.python.org/");
+  assert.equal(resolveBadgeEntity("Django REST")?.href, "https://www.django-rest-framework.org/");
+  assert.equal(resolveBadgeEntity("Django")?.href, "https://www.djangoproject.com/");
+  assert.equal(resolveBadgeEntity("Next.js 15")?.href, "https://nextjs.org/");
+  assert.equal(resolveBadgeEntity("SQL (PostgreSQL, MySQL, SQLite)"), null);
+
+  const eduSegments = tokenizeEntityText("Anna University Chennai (PET Engineering College)");
+  const linked = eduSegments.filter((s) => s.entity);
+  assert.equal(linked.length, 2);
+  assert.equal(linked[0].entity?.href, "https://www.annauniv.edu/");
+  assert.equal(linked[1].entity?.href, "https://www.petengg.ac.in/");
+
+  const companySegments = tokenizeEntityText("Clovion Tech Solutions Pvt. Ltd. and Pantech eLearning");
+  const coLinks = companySegments.filter((s) => s.entity);
+  assert.equal(coLinks[0].entity?.href, "https://www.clovion.org/");
+  assert.equal(coLinks[1].entity?.href, "https://pantechelearning.com/");
 });

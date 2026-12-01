@@ -43,15 +43,17 @@ test("Contact page layout eliminates horizontal overflow on mobile viewports", (
   assert.ok(contactCode.includes("break-all"), "Email anchor must include break-all preventing horizontal overflow on 320px");
 });
 
-test("Copy action on Contact page reflows gracefully on small viewports with min 44px touch target", () => {
+test("Direct Gmail compose email action with mailto fallback reflows gracefully on small viewports with min 44px touch target", () => {
   const contactCode = fs.readFileSync("src/app/contact/page.tsx", "utf8");
-  const copyBtnCode = fs.readFileSync("src/components/client/CopyEmailButton.tsx", "utf8");
-  
-  // Reflow structure on mobile
+  const contactFormCode = fs.readFileSync("src/components/client/ContactForm.tsx", "utf8");
+
+  assert.ok(!contactCode.includes("CopyEmailButton"), "CopyEmailButton must be removed from Contact page");
+  assert.ok(contactCode.includes("https://mail.google.com/mail/?view=cm&fs=1&to="), "Displayed email must open Gmail compose");
+  assert.ok(contactCode.includes("mailto:"), "Contact page must preserve mailto fallback link");
   assert.ok(contactCode.includes("flex-col sm:flex-row"), "Email row must stack vertically on mobile and horizontally on desktop");
-  assert.ok(copyBtnCode.includes("min-h-[44px]"), "CopyEmailButton must meet 44px touch target requirement");
-  assert.ok(copyBtnCode.includes("aria-label"), "CopyEmailButton must have accessible label with email target");
-  assert.ok(copyBtnCode.includes("navigator.clipboard"), "CopyEmailButton must preserve working clipboard copy action");
+  assert.ok(contactCode.includes("min-h-[44px]"), "Contact actions must meet 44px touch target requirement");
+  assert.ok(!contactFormCode.includes("Preferred Contact Method"), "Incomplete preferred contact radio selection must be removed");
+  assert.ok(!contactFormCode.includes("Engineering Areas of Interest"), "Unnecessary engineering areas selection must be removed");
 });
 
 test("CodeCanvas right-sizes interactive cards and module heights on mobile viewports", () => {
@@ -191,4 +193,25 @@ test("F-20 and F-21 mesh boundary fade, 404 vertical balance, and corpus hygiene
   if (corpusDoc !== null) {
     assert.ok(corpusDoc.includes("Post-Remediation Verification Corpus"), "Corpus limitations disclosure document must exist");
   }
+});
+
+test("Phase 1-8 portfolio requirements hold without regressions", () => {
+  const layoutCode = fs.readFileSync("src/app/layout.tsx", "utf8");
+  const toggleCode = fs.readFileSync("src/components/client/ThemeToggle.tsx", "utf8");
+  const homeCode = fs.readFileSync("src/app/page.tsx", "utf8");
+  const footerCode = fs.readFileSync("src/components/shared/Footer.tsx", "utf8");
+  const aboutCode = fs.readFileSync("src/app/about/page.tsx", "utf8");
+  const resumeBtnCode = fs.readFileSync("src/components/client/ResumeMenuButton.tsx", "utf8");
+  const endorsementsCode = fs.readFileSync("src/components/shared/EndorsementsSection.tsx", "utf8");
+  const resume = JSON.parse(fs.readFileSync("src/content/resume.json", "utf8"));
+
+  assert.ok(!toggleCode.includes('"system"') && !toggleCode.includes("'system'"), "System theme option must be removed");
+  assert.ok(layoutCode.includes('className="dark"') && layoutCode.includes("s==='light'?'light':'dark'"), "Initial default theme must land on dark");
+  assert.ok(!homeCode.includes("/images/avatar.jpg"), "Homepage hero must not render the unrelated portrait");
+  assert.ok(homeCode.includes("HeroWelcomePanel"), "Homepage hero must render welcome panel");
+  assert.ok(!footerCode.includes("Built with Next.js, TypeScript, and clean software engineering principles."), "Footer tech explanation must be removed");
+  assert.ok(aboutCode.indexOf("<h1") < aboutCode.indexOf("<Breadcrumb") && aboutCode.indexOf("<Breadcrumb") < aboutCode.indexOf("/images/avatar.jpg") && aboutCode.indexOf("/images/avatar.jpg") < aboutCode.indexOf("resume.persona_statement"), "About page order must follow Header -> Breadcrumb -> Portrait -> Bio");
+  assert.ok(!resumeBtnCode.includes("Interactive Profile"), "Interactive Profile option must be removed from ResumeMenuButton");
+  assert.ok(resume.education.institution.indexOf("Anna University Chennai") < resume.education.institution.indexOf("PET Engineering College"), "Anna University Chennai must appear before PET Engineering College");
+  assert.ok(endorsementsCode.indexOf("Anna University Chennai") < endorsementsCode.indexOf("PET Engineering College"), "Endorsements must mention Anna University Chennai before PET Engineering College");
 });
