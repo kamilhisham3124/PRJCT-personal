@@ -18,7 +18,6 @@ const SERVICES = ["REST API Architecture", "Database Normalization", "Next.js Fu
 const CONTACT_METHODS = [
   { id: "pref-email", value: "email", label: "Email" },
   { id: "pref-phone", value: "phone", label: "Phone / WhatsApp" },
-  { id: "pref-other", value: "other", label: "GitHub Discussion" },
 ];
 
 export function ContactForm() {
@@ -86,7 +85,7 @@ export function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs min-w-0">
           {SERVICES.map((svc) => (
             <label key={svc} className="flex items-start gap-2.5 px-3 py-3 rounded-lg border border-control-border bg-surface-primary cursor-pointer hover:border-border-highlight min-h-[44px] min-w-0">
-              <input type="checkbox" name="services" value={svc} className="w-4 h-4 mt-0.5 rounded border-control-border shrink-0" />
+              <input type="checkbox" name="services" value={svc} className="w-6 h-6 mt-0.5 rounded border-control-border accent-accent-primary shrink-0" />
               <span className="text-text-primary leading-snug">{svc}</span>
             </label>
           ))}
@@ -100,7 +99,7 @@ export function ContactForm() {
             const isSelected = preferredContact === item.value;
             return (
               <label key={item.id} htmlFor={item.id} className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg border cursor-pointer transition-colors min-h-[44px] min-w-0 ${isSelected ? "border-accent-border bg-accent-subtle" : "border-control-border bg-surface-primary hover:border-border-highlight"}`}>
-                <input type="radio" id={item.id} name="preferredContact" value={item.value} checked={isSelected} onChange={() => setPreferredContact(item.value)} className="w-4 h-4 border-control-border shrink-0" />
+                <input type="radio" id={item.id} name="preferredContact" value={item.value} checked={isSelected} onChange={() => setPreferredContact(item.value)} className="w-6 h-6 border-control-border accent-accent-primary shrink-0" />
                 <span className="text-text-primary leading-snug font-medium">{item.label}</span>
               </label>
             );
@@ -118,7 +117,7 @@ export function ContactForm() {
         {formState === "submitting" ? (<><PhosphorSpinnerGap className="w-4 h-4 animate-spin" /><span>Sending...</span></>) : (<><span className="text-xs">Send Message</span><PhosphorPaperPlaneTilt className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" /></>)}
       </button>
 
-      <p className="text-[11px] text-center text-text-muted -mt-1">
+      <p className="text-[11px] text-center text-text-secondary font-medium -mt-1">
         Inquiries receive a response within 24&ndash;48 hours. Direct email copy available above.
       </p>
 

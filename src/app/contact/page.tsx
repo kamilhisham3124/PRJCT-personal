@@ -52,7 +52,7 @@ export default function ContactPage() {
                   <PhosphorEnvelopeSimple className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
                   <div className="min-w-0">
                     <span className="text-[11px] font-mono text-text-secondary block">Email</span>
-                    <a href={`mailto:${resume.contact.email}`} className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors block text-xs sm:text-sm break-all">
+                    <a href={`mailto:${resume.contact.email}`} className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors inline-flex items-center min-h-[44px] py-1 text-xs sm:text-sm break-all">
                       {resume.contact.email}
                     </a>
                   </div>
@@ -72,7 +72,7 @@ export default function ContactPage() {
                 <GithubBrandIcon className="w-4 h-4 text-text-secondary shrink-0" />
                 <div className="min-w-0">
                   <span className="text-[11px] font-mono text-text-secondary block">GitHub</span>
-                  <a href={resume.contact.github} target="_blank" rel="noopener noreferrer" className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors block text-xs sm:text-sm truncate">
+                  <a href={resume.contact.github} target="_blank" rel="noopener noreferrer" className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors inline-flex items-center min-h-[44px] py-1 text-xs sm:text-sm truncate">
                     github.com/kamilhisham3124
                   </a>
                 </div>
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 <LinkedinBrandIcon className="w-4 h-4 text-text-secondary shrink-0" />
                 <div className="min-w-0">
                   <span className="text-[11px] font-mono text-text-secondary block">LinkedIn</span>
-                  <a href={resume.contact.linkedin} target="_blank" rel="noopener noreferrer" className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors block text-xs sm:text-sm truncate">
+                  <a href={resume.contact.linkedin} target="_blank" rel="noopener noreferrer" className="font-medium text-text-primary hover:text-fg-accent hover:underline transition-colors inline-flex items-center min-h-[44px] py-1 text-xs sm:text-sm truncate">
                     linkedin.com/in/kamilhisham
                   </a>
                 </div>

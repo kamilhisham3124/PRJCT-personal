@@ -50,7 +50,7 @@ export function ProjectGridCard({ study }: { study: CaseStudyItem }) {
         </div>
       </div>
       <div className="mt-auto flex items-center justify-between pt-3 border-t border-border-structural text-xs">
-        <span className="text-text-muted font-mono text-[11px] whitespace-nowrap shrink-0">{formattedDate}</span>
+        <span className="text-text-secondary font-medium font-mono text-[11px] whitespace-nowrap shrink-0">{formattedDate}</span>
         <Link href={`/work/${study.slug}`} className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg-accent hover:underline min-h-[44px] whitespace-nowrap shrink-0">
           <span>View Case Study</span>
           <PhosphorArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

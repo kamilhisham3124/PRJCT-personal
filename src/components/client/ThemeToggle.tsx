@@ -96,7 +96,7 @@ export function ThemeToggle() {
         aria-expanded={isOpen}
         aria-controls="theme-selector-menu"
         aria-label={`Color theme: ${mode}${mode === "system" ? ` (${resolved})` : ""}`}
-        className="min-w-[44px] min-h-[44px] p-2.5 inline-flex items-center justify-center rounded-lg border border-control-border bg-surface-elevated text-text-secondary hover:text-text-primary hover:bg-surface-secondary hover:border-border-highlight transition-colors"
+        className="min-w-[44px] min-h-[44px] p-2.5 inline-flex items-center justify-center rounded-lg border border-control-border bg-surface-elevated text-text-secondary hover:text-text-primary hover:bg-surface-secondary hover:border-border-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-header transition-colors"
       >
         {renderIcon(mode, true)}
       </button>

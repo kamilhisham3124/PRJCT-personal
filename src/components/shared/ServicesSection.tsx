@@ -64,7 +64,7 @@ export function ServicesSection() {
               </div>
 
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted block mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-text-secondary font-medium block mb-1">
                   Technical Scope &amp; Output
                 </span>
                 <ul className="space-y-1 text-xs text-text-secondary">

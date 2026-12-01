@@ -26,7 +26,7 @@ export function DataTable({
           <dl key={rIdx} className="p-3.5 flex flex-col gap-2.5 min-w-0">
             {headers.map((header, cIdx) => (
               <div key={cIdx} className="flex flex-col gap-0.5 min-w-0">
-                <dt className="font-mono font-semibold text-[var(--text-muted)] uppercase tracking-wider text-[10px] break-words">
+                <dt className="font-mono font-semibold text-text-secondary uppercase tracking-wider text-[10px] break-words">
                   {header}
                 </dt>
                 <dd
