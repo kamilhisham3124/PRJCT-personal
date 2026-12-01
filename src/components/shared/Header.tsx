@@ -9,7 +9,6 @@ import {
 } from "../icons";
 import { ThemeToggle } from "../client/ThemeToggle";
 import { MAIN_NAV_ITEMS, CONTACT_CTA_ITEM } from "../../lib/utils/navigation";
-import { DrawerLinkIcon } from "./DrawerLinkIcon";
 
 const NAV_ITEMS = MAIN_NAV_ITEMS;
 
@@ -30,7 +29,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border-structural bg-surface-header backdrop-blur-md transition-colors">
       <div className="max-w-dense mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-h-[44px] py-1 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-accent-primary text-fg-on-emphasis border border-accent-border flex items-center justify-center font-bold text-xs tracking-tight transition-transform group-hover:scale-105 shrink-0 shadow-button">
+          <div className="w-8 h-8 rounded-lg bg-accent-primary text-fg-on-emphasis border border-accent-border flex items-center justify-center font-bold text-xs tracking-tight shrink-0 shadow-button">
             KH
           </div>
           <div className="flex flex-col">
@@ -39,8 +38,8 @@ export function Header() {
           </div>
         </Link>
 
-        {/* Minimal Desktop Navigation */}
-        <nav role="navigation" aria-label="Main navigation" className="hidden md:flex items-center gap-1 bg-surface-secondary p-1 rounded-lg border border-border-structural">
+        {/* Editorial Desktop Navigation */}
+        <nav role="navigation" aria-label="Main navigation" className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isCurrent = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
             return (
@@ -48,7 +47,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`min-w-[44px] px-3 py-1.5 inline-flex items-center justify-center text-xs font-medium rounded-md transition-colors ${isCurrent ? "bg-surface-elevated text-fg-accent border border-accent-border shadow-card font-semibold" : "text-text-secondary hover:text-text-primary border border-transparent"
+                className={`min-w-[44px] min-h-[44px] px-3 inline-flex items-center justify-center text-xs rounded-md transition-colors ${isCurrent ? "bg-accent-subtle text-fg-accent font-semibold" : "text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-medium"
                   }`}
               >
                 {item.label}
@@ -60,9 +59,8 @@ export function Header() {
         {/* Action Controls (Desktop >= 768px) */}
         <div className="hidden md:flex items-center gap-2">
           <ThemeToggle />
-          <Link href={CONTACT_CTA_ITEM.href} {...(CONTACT_CTA_ITEM.isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs linkhunt-btn-primary min-h-[44px] group">
+          <Link href={CONTACT_CTA_ITEM.href} {...(CONTACT_CTA_ITEM.isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center px-4 py-2 rounded-lg text-xs linkhunt-btn-primary min-h-[44px]">
             <span>{CONTACT_CTA_ITEM.label}</span>
-            <DrawerLinkIcon isExternal={CONTACT_CTA_ITEM.isExternal} className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
           </Link>
         </div>
 
@@ -101,9 +99,8 @@ export function Header() {
             );
           })}
           <div className="pt-2 border-t border-border-structural mt-1">
-            <Link href={CONTACT_CTA_ITEM.href} onClick={() => setIsOpen(false)} {...(CONTACT_CTA_ITEM.isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs linkhunt-btn-primary min-h-[44px]">
+            <Link href={CONTACT_CTA_ITEM.href} onClick={() => setIsOpen(false)} {...(CONTACT_CTA_ITEM.isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-xs linkhunt-btn-primary min-h-[44px]">
               <span>{CONTACT_CTA_ITEM.label}</span>
-              <DrawerLinkIcon isExternal={CONTACT_CTA_ITEM.isExternal} className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </nav>

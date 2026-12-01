@@ -4,9 +4,8 @@ import "./tokens.css";
 import "./globals.css";
 import { Header } from "../components/shared/Header";
 import { Footer } from "../components/shared/Footer";
-import { MotionCanvas } from "../components/client/MotionCanvas";
 
-const THEME_INIT_SCRIPT = `(function(){try{var m=localStorage.getItem('theme');if(m!=='light'&&m!=='dark'&&m!=='system'){m='system';}var r=m==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;var d=document.documentElement;d.dataset.themeMode=m;d.dataset.theme=r;d.classList.remove('light','dark');d.classList.add(r);d.style.colorScheme=r;}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('theme');var r=s==='light'?'light':'dark';var d=document.documentElement;d.dataset.theme=r;d.classList.remove('light','dark');d.classList.add(r);d.style.colorScheme=r;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: {
@@ -45,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
@@ -53,7 +52,6 @@ export default function RootLayout({
         suppressHydrationWarning
         className="flex flex-col min-h-screen bg-surface-primary text-text-primary antialiased relative selection:bg-accent-primary selection:text-fg-on-emphasis"
       >
-        <MotionCanvas />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent-primary focus:text-fg-on-emphasis focus:text-xs focus:font-semibold focus:rounded-lg shadow-lg min-h-[44px] inline-flex items-center"

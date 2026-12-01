@@ -32,7 +32,7 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-text-secondary hover:text-fg-accent hover:underline transition-colors min-h-[44px] inline-flex items-center whitespace-nowrap justify-self-start"
+                className="text-text-secondary hover:text-fg-accent hover:underline transition-colors min-h-[44px] min-w-[44px] inline-flex items-center whitespace-nowrap justify-self-start"
               >
                 {link.label}
               </Link>
@@ -53,14 +53,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-border-structural pt-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs font-mono text-text-secondary" suppressHydrationWarning>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-status-success-bg text-status-success-fg border border-status-success-border w-fit shrink-0 whitespace-nowrap">
-              <PhosphorCheckCircle className="w-3 h-3 shrink-0" />
-              <span>WCAG 2.2 AA target</span>
-            </span>
-            <span className="leading-relaxed">Built with Next.js, TypeScript, and clean software engineering principles.</span>
-          </div>
+        <div className="border-t border-border-structural pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-text-secondary" suppressHydrationWarning>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-status-success-bg text-status-success-fg border border-status-success-border w-fit shrink-0 whitespace-nowrap">
+            <PhosphorCheckCircle className="w-3 h-3 shrink-0" />
+            <span>WCAG 2.2 AA target</span>
+          </span>
           <span className="shrink-0 whitespace-nowrap">&copy; {new Date().getUTCFullYear()} Kamil Hisham</span>
         </div>
       </div>
