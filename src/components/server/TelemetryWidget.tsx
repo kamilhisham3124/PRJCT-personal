@@ -11,6 +11,7 @@ export async function TelemetryWidget({
   initialState,
   compact,
 }: TelemetryWidgetProps = {}) {
+  const isDemo = process.env.NODE_ENV !== "production" && !process.env.VERCEL_ANALYTICS_API_TOKEN;
   if (initialState === "loading") {
     return <TelemetryDisplay state="loading" compact={compact} />;
   }
@@ -21,7 +22,18 @@ export async function TelemetryWidget({
   });
 
   if (!result.ok) {
-    return <TelemetryDisplay state="error" compact={compact} />;
+    const isMissingToken = result.error.errorType === "vercel_token_missing";
+    return (
+      <TelemetryDisplay
+        state={isMissingToken ? "unavailable" : "error"}
+        unavailableMessage={
+          isMissingToken
+            ? "Live telemetry is unavailable in this deployment. The /lab/telemetry page is a static architectural demo of the telemetry UI component."
+            : undefined
+        }
+        compact={compact}
+      />
+    );
   }
 
   return (
@@ -30,6 +42,7 @@ export async function TelemetryWidget({
       data={result.data}
       lastUpdatedAt={result.data.measuredAt}
       compact={compact}
+      isDemo={isDemo}
     />
   );
 }

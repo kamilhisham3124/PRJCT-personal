@@ -28,17 +28,18 @@ async function submitContactForm(
 type ContactFormResult =
   | { status: "success"; submittedAt: string }         // ISO 8601 timestamp
   | { status: "validation-error"; fieldErrors: Record<string, string> }
-  | { status: "server-error" }
+  | { status: "unavailable"; message?: string }
+  | { status: "server-error"; message?: string }
 ```
 
 **Behavior:**
-1. Parse `FormData` → extract `name`, `email`, `message`.
+1. Parse `FormData` -> extract `name`, `email`, `message`.
 2. Validate with `ContactFormInputSchema.safeParse()`.
 3. On validation failure: return `{ status: "validation-error", fieldErrors }`.
 4. On success: call `supabaseInsertContactMessage(data)`.
-5. On Supabase failure: return `{ status: "server-error" }`.
+5. On Supabase unavailable/failure: return `{ status: "unavailable", message }`.
 6. On Supabase success: return `{ status: "success", submittedAt: ISO8601 }`.
-7. All catch paths: log error with `console.error('[submitContactForm] error:', err)`, return `{ status: "server-error" }`.
+7. All unexpected catch paths: log error with `console.error('[submitContactForm] error:', err)`, return `{ status: "server-error" }`.
 
 ---
 
@@ -170,7 +171,7 @@ Prefer: return=minimal
 
 ### Vercel Telemetry — `src/lib/accessors/vercelTelemetryAccessor.ts`
 
-**Behavior:** Simulated edge telemetry (no real Vercel API integration — deterministic local generation).
+**Behavior:** When `VERCEL_ANALYTICS_API_TOKEN` is configured, fetches live Vercel telemetry and validates via Zod. When absent in `NODE_ENV === "production"`, fails closed with `{ ok: false, error: { errorType: "vercel_token_missing", ... } }`. Deterministic local demo values are returned only in non-production environments.
 
 **Output Contract:**
 ```typescript

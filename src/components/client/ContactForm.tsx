@@ -15,9 +15,10 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
 }
 
 export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
-  const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error" | "validation-error">("idle");
+  const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error" | "unavailable" | "validation-error">("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
   const [mountedAt] = useState(() => Date.now());
   const [lastPayload, setLastPayload] = useState<{ subject: string; message: string } | null>(null);
 
@@ -25,6 +26,7 @@ export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
     e.preventDefault();
     setFormState("submitting");
     setFieldErrors({});
+    setStatusMessage("");
     const formData = new FormData(e.currentTarget);
     formData.append("durationMs", String(Date.now() - mountedAt));
     setLastPayload({
@@ -39,9 +41,11 @@ export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
       const firstKey = ["name", "email", "message"].find((k) => errs[k]);
       if (firstKey) document.getElementById(`field-${firstKey}`)?.focus();
       setLiveAnnouncement("Please check the highlighted form fields for errors.");
-    } else if (result.status === "server-error") {
-      setFormState("error");
-      setLiveAnnouncement("Service unreachable. Please use the direct email link.");
+    } else if (result.status === "unavailable" || result.status === "server-error") {
+      const msg = result.message || "The contact form service is temporarily unavailable. Send your preserved draft directly:";
+      setFormState(result.status === "unavailable" ? "unavailable" : "error");
+      setStatusMessage(msg);
+      setLiveAnnouncement(msg);
     } else {
       setFormState("success");
       setLiveAnnouncement("Your message has been sent successfully.");
@@ -104,15 +108,15 @@ export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
           <span>Thank you! Your message has been sent. I&apos;ll get back to you soon.</span>
         </div>
       )}
-      {formState === "error" && (
+      {(formState === "error" || formState === "unavailable") && (
         <div role="alert" className="p-3 bg-status-error-bg border border-status-error-border rounded-lg text-xs flex flex-col gap-1.5 text-status-error-fg">
           <div className="flex items-center gap-2 font-medium">
             <PhosphorWarningCircle className="w-4 h-4 shrink-0" filled />
-            <span>Service unreachable. Send your preserved draft directly:</span>
+            <span>{statusMessage || "Service unreachable. Send your preserved draft directly:"}</span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a href={gmailDraftHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline min-h-[44px]">Compose in Gmail</a>
-            <a href={mailtoDraftHref} className="inline-flex items-center gap-1 font-medium underline min-h-[44px]">Default mail app</a>
+            <a href={mailtoDraftHref} className="inline-flex items-center gap-1 font-medium underline min-h-[44px]">Default mail app ({recipientEmail})</a>
           </div>
         </div>
       )}

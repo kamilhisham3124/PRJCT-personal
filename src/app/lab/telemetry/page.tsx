@@ -15,8 +15,10 @@ export const metadata: Metadata = {
 export default async function LabTelemetryPage() {
   const telemetryRes = await vercelTelemetryAccessor({ metricSet: "edge_latency", windowMinutes: 60 });
   const historyRes = await getTelemetryHistory(1440);
+  const isDemo = process.env.NODE_ENV !== "production" && !process.env.VERCEL_ANALYTICS_API_TOKEN;
 
   const isSuccess = telemetryRes.ok;
+  const isMissingToken = !telemetryRes.ok && telemetryRes.error.errorType === "vercel_token_missing";
   const currentData = isSuccess ? telemetryRes.data : undefined;
   const historyPoints = historyRes.ok ? historyRes.data : [];
 
@@ -29,7 +31,7 @@ export default async function LabTelemetryPage() {
           Edge Telemetry &amp; Latency
         </h1>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-2xl leading-relaxed">
-          Simulated edge response times and benchmarked node health metrics cached with 60-second background revalidation.
+          Architectural telemetry view displaying edge response times and node health benchmarks cached with 60-second background revalidation.
         </p>
       </header>
 
@@ -39,22 +41,34 @@ export default async function LabTelemetryPage() {
         </div>
 
         <aside className="lg:col-span-4 flex flex-col gap-6 min-w-0">
-          <TelemetryDisplay state={isSuccess ? "success" : "error"} data={currentData} lastUpdatedAt={currentData?.measuredAt} compact />
+          <TelemetryDisplay
+            state={isSuccess ? "success" : isMissingToken ? "unavailable" : "error"}
+            data={currentData}
+            lastUpdatedAt={currentData?.measuredAt}
+            isDemo={isDemo}
+            compact
+          />
 
           <section className="linkhunt-card p-4 sm:p-6 min-w-0">
             <h3 className="text-xs font-mono font-medium uppercase tracking-wider text-[var(--text-secondary)] mb-3 pb-2 border-b border-[var(--border-structural)]">
               Regional Distribution
             </h3>
             <div className="flex flex-col gap-2">
-              {currentData?.nodeStatus.map((node) => (
-                <div key={node.region} className="flex justify-between items-center p-2.5 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border-structural)] text-xs">
-                  <span className="font-medium text-[var(--text-primary)]">{node.region}</span>
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-status-success-bg text-status-success-fg border border-status-success-border">
-                    <span className="w-1.5 h-1.5 rounded-full bg-status-success" />
-                    {node.status}
-                  </span>
-                </div>
-              ))}
+              {currentData?.nodeStatus?.length ? (
+                currentData.nodeStatus.map((node) => (
+                  <div key={node.region} className="flex justify-between items-center p-2.5 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border-structural)] text-xs">
+                    <span className="font-medium text-[var(--text-primary)]">{node.region}</span>
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-status-success-bg text-status-success-fg border border-status-success-border">
+                      <span className="w-1.5 h-1.5 rounded-full bg-status-success" />
+                      {node.status}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Regional PoP status is unavailable without configured Vercel telemetry credentials.
+                </p>
+              )}
             </div>
           </section>
         </aside>

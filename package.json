@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
     "test": "npm run audit:leak && npm run audit:lines && npm run audit:secrets && npm run test:unit && npm run typecheck && npm run lint",
-    "prebuild": "npm run audit:leak && npm run audit:lines && npm run audit:secrets",
+    "prebuild": "node scripts/preflight-env.mjs && npm run audit:leak && npm run audit:lines && npm run audit:secrets",
     "build": "next build",
     "start": "next start"
   },

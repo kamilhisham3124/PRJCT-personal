@@ -13,9 +13,16 @@ export function TelemetrySamplesPanel({
           24-Hour Latency Sampling
         </h2>
         <span className="text-[11px] font-mono text-[var(--text-muted)] whitespace-nowrap">
-          {points.length} samples (hourly)
+          {points.length > 0 ? `${points.length} samples (hourly)` : "Static demo mode"}
         </span>
       </div>
+
+      {points.length === 0 ? (
+        <p className="text-xs text-[var(--text-secondary)] leading-relaxed py-4">
+          Live sampling history is unavailable in this deployment. Configure VERCEL_ANALYTICS_API_TOKEN to stream telemetry samples.
+        </p>
+      ) : (
+        <>
 
       {/* Mobile stacked records (< 768px): zero horizontal clipping */}
       <div className="md:hidden flex flex-col gap-2.5">
@@ -93,6 +100,8 @@ export function TelemetrySamplesPanel({
           </tbody>
         </table>
       </div>
+        </>
+      )}
     </section>
   );
 }

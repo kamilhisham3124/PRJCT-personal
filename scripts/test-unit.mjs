@@ -108,6 +108,13 @@ test("AccessorErrorEnvelopeSchema validates standard error types", () => {
   };
   assert.equal(AccessorErrorEnvelopeSchema.safeParse(envelope).success, true);
 
+  const missingToken = {
+    errorType: "vercel_token_missing",
+    occurredAt: new Date().toISOString(),
+    retryable: false,
+  };
+  assert.equal(AccessorErrorEnvelopeSchema.safeParse(missingToken).success, true);
+
   const invalid = {
     errorType: "unrecognized_error",
     occurredAt: new Date().toISOString(),
@@ -135,6 +142,8 @@ test("GitHubAccessorResponseSchema validates commit arrays", () => {
 test("ContactFormResultSchema validates result variants", () => {
   const successRes = { status: "success", submittedAt: new Date().toISOString() };
   assert.equal(ContactFormResultSchema.safeParse(successRes).success, true);
+  const unavailableRes = { status: "unavailable", message: "Email directly." };
+  assert.equal(ContactFormResultSchema.safeParse(unavailableRes).success, true);
   const errorRes = { status: "validation-error", fieldErrors: { email: "Invalid" } };
   assert.equal(ContactFormResultSchema.safeParse(errorRes).success, true);
   assert.equal(ContactFormResultSchema.safeParse({ status: "unknown" }).success, false);

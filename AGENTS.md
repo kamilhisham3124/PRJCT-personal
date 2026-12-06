@@ -189,13 +189,14 @@ These routes are frozen. Do not add, remove, or rename routes without human sign
 
 ## 7. ENVIRONMENT VARIABLES
 
-Required at runtime:
+Required in production:
 
-| Variable | Required | Usage |
-|---|---|---|
-| `GITHUB_API_TOKEN` | Optional | GitHub commit verification (graceful fallback if absent) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Optional | Supabase read/write (in-memory mock if absent in dev) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional | Supabase auth header |
+| Variable | Dev | Production | Behavior if missing |
+|---|---|---|---|
+| `GITHUB_API_TOKEN` | Unauthenticated API | **REQUIRED** | Unauthenticated 60 req/hr IP quota / `rate_limited` risk on `/work/[slug]` |
+| `NEXT_PUBLIC_SUPABASE_URL` | In-memory dev store | **REQUIRED** (`contact_messages`, `telemetry_aggregate`) | `/contact` returns `unavailable` with direct email/`mailto:` fallback |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | In-memory dev store | **REQUIRED** (`anon` INSERT RLS policy) | `/contact` returns `unavailable` with direct email/`mailto:` fallback |
+| `VERCEL_ANALYTICS_API_TOKEN` | Local demo baseline | **REQUIRED** for live `/lab/telemetry` | Fails closed (`vercel_token_missing`) with static demo unavailable banner |
 
 **Never log environment variable values. Never commit `.env` files.**
 

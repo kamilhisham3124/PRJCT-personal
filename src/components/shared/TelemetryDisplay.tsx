@@ -10,8 +10,10 @@ import { LinkedText } from "./LinkedText";
 
 export interface TelemetryDisplayProps {
   data?: VercelTelemetryResponse;
-  state: "loading" | "success" | "error" | "stale";
+  state: "loading" | "success" | "error" | "stale" | "unavailable";
   lastUpdatedAt?: string;
+  unavailableMessage?: string;
+  isDemo?: boolean;
   compact?: boolean;
   onRetry?: () => void;
 }
@@ -20,6 +22,8 @@ export function TelemetryDisplay({
   data,
   state,
   lastUpdatedAt,
+  unavailableMessage,
+  isDemo = false,
   compact = false,
   onRetry,
 }: TelemetryDisplayProps) {
@@ -35,6 +39,20 @@ export function TelemetryDisplay({
           <div className="h-12 rounded-lg bg-surface-secondary animate-pulse" />
           <div className="h-12 rounded-lg bg-surface-secondary animate-pulse" />
         </div>
+      </div>
+    );
+  }
+
+  if (state === "unavailable") {
+    return (
+      <div className="linkhunt-card p-4 sm:p-5" role="region" aria-label="System telemetry dashboard">
+        <div className="flex items-center gap-2 text-xs font-mono font-semibold text-text-primary mb-1.5">
+          <PhosphorWarningCircle className="w-4 h-4 shrink-0 text-text-secondary" />
+          <span>Telemetry Unavailable</span>
+        </div>
+        <p className="text-xs text-text-secondary leading-relaxed">
+          {unavailableMessage || "Live telemetry is unavailable in this deployment. The /lab/telemetry page is a static architectural demo of the telemetry UI component."}
+        </p>
       </div>
     );
   }
@@ -116,7 +134,13 @@ export function TelemetryDisplay({
       )}
 
       <p className="text-[10px] font-mono text-[var(--text-secondary)] pt-2.5 mt-2.5 border-t border-[var(--border-structural)]">
-        <LinkedText text="Simulated telemetry based on Vercel deployment benchmarks and static asset analysis." />
+        <LinkedText
+          text={
+            isDemo
+              ? "Simulated telemetry based on Vercel deployment benchmarks and static asset analysis."
+              : "Live deployment telemetry verified via configured Vercel analytics integration."
+          }
+        />
       </p>
     </div>
   );
