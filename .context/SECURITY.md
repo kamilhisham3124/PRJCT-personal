@@ -1,4 +1,4 @@
-# SECURITY.md — Content Security Policy & Hardening Plan
+# SECURITY.md - Content Security Policy & Hardening Plan
 
 ## Current CSP Posture (`next.config.mjs`)
 
