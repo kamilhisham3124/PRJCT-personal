@@ -16,6 +16,7 @@ CaseStudyContentSchema = z.object({
   summary:                  z.string().max(280),          // 1-2 sentence abstract
   tech_stack:               z.array(z.string()).min(1),   // Ordered technology list
   github_repo:              z.string().url(),             // Full GitHub repo URL
+  repository_status:        z.enum(["public", "private_pending_publication"]).optional().default("public"),
   preview_url:              z.string().url().optional(),  // Live preview URL if any
   published_at:             z.string(),                   // ISO date string YYYY-MM-DD
   problem_statement:        z.string().optional(),        // Executive brief problem constraint
@@ -40,7 +41,7 @@ CaseStudyContentSchema = z.object({
 
 **Invariants:**
 - `slug` must be kebab-case, unique across all case studies.
-- `github_repo` must point to a real, public GitHub repository.
+- `github_repo` points to the project GitHub URL; when `repository_status` is `"private_pending_publication"`, live commit fetches are skipped without returning 404.
 - `tech_stack` order: primary language first, then frameworks, then infrastructure.
 - `summary` must be human-authored, specific to this project — not AI-generated generic copy.
 

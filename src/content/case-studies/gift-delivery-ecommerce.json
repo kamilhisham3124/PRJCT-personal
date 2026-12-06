@@ -4,6 +4,7 @@
   "summary": "Multi-role e-commerce web platform isolating customer ordering, vendor fulfillment, and administrator operations through strict MVC architecture and SQLite relational integrity.",
   "tech_stack": ["Python", "Django", "SQLite", "HTML", "CSS", "Git"],
   "github_repo": "https://github.com/kamilhisham3124/gift-delivery-ecommerce",
+  "repository_status": "private_pending_publication",
   "preview_url": "https://github.com/kamilhisham3124/gift-delivery-ecommerce",
   "published_at": "2025-05-10",
   "role_and_responsibilities": "Full-Stack Engineer — Developed Django MVC backend, custom permission decorators for 3 user roles, transactional order processing, and responsive front-end views.",

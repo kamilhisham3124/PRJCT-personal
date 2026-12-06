@@ -2,19 +2,28 @@ import {
   GitHubAccessorRequest,
   GitHubAccessorResponse,
   GitHubAccessorResponseSchema,
+  RawGitHubCommitSchema,
 } from "../validators/githubValidator";
 import { AccessorErrorEnvelope } from "../validators/errorEnvelope";
 
 export type AccessorResult<T> =
   | { ok: true; data: T }
   | { ok: false; error: AccessorErrorEnvelope };
-interface RawGitHubCommit {
-  sha: string;
-  commit: { message: string; author: { date: string }; verification: { verified: boolean } };
-}
+
 export async function githubAccessor(
   request: GitHubAccessorRequest
 ): Promise<AccessorResult<GitHubAccessorResponse>> {
+  if (request.repositoryStatus === "private_pending_publication") {
+    return {
+      ok: false,
+      error: {
+        errorType: "repository_pending_publication",
+        occurredAt: new Date().toISOString(),
+        retryable: false,
+      },
+    };
+  }
+
   const token = process.env.GITHUB_API_TOKEN;
   const url = `https://api.github.com/repos/${request.repoOwner}/${request.repoName}/commits?per_page=${request.maxCommits || 10}`;
 
@@ -65,8 +74,9 @@ export async function githubAccessor(
       };
     }
 
-    const rawCommits = await response.json();
-    if (!Array.isArray(rawCommits)) {
+    const rawJson: unknown = await response.json();
+    const rawParsed = RawGitHubCommitSchema.array().safeParse(rawJson);
+    if (!rawParsed.success) {
       return {
         ok: false,
         error: {
@@ -77,11 +87,11 @@ export async function githubAccessor(
       };
     }
 
-    const commits = (rawCommits as RawGitHubCommit[]).map((item) => ({
-      sha: (item.sha || "").substring(0, 40),
-      message: (item.commit?.message || "Commit record").split("\n")[0],
-      authoredAt: item.commit?.author?.date || new Date().toISOString(),
-      verified: Boolean(item.commit?.verification?.verified),
+    const commits = rawParsed.data.map((item) => ({
+      sha: item.sha.substring(0, 40),
+      message: (item.commit.message || "Commit record").split("\n")[0],
+      authoredAt: item.commit.author.date || new Date().toISOString(),
+      verified: Boolean(item.commit.verification?.verified),
     }));
 
     const parsed = GitHubAccessorResponseSchema.safeParse({

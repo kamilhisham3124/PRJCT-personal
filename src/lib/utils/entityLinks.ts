@@ -13,7 +13,8 @@ const ENTITIES = {
   clovion: { id: "clovion", label: "Clovion Tech Solutions", href: "https://www.clovion.org/" },
   pantech: { id: "pantech", label: "Pantech eLearning", href: "https://pantechelearning.com/" },
   annaUniv: { id: "anna-university", label: "Anna University Chennai", href: "https://www.annauniv.edu/" },
-  petEngg: { id: "pet-engineering", label: "PET Engineering College", href: "https://www.petengg.ac.in/" },
+  // Direct link times out as of 2026-12-01 audit. Archive link used to preserve verifiability.
+  petEngg: { id: "pet-engineering", label: "PET Engineering College", href: "https://web.archive.org/web/2024*/https://www.petengg.ac.in/" },
   python: { id: "python", label: "Python", href: "https://www.python.org/" },
   drf: { id: "drf", label: "Django REST Framework", href: "https://www.django-rest-framework.org/" },
   django: { id: "django", label: "Django", href: "https://www.djangoproject.com/" },

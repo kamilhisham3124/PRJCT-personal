@@ -21,7 +21,12 @@ export default async function WorkPage() {
       const parts = study.github_repo.split("/");
       const repoName = parts[parts.length - 1];
       const repoOwner = parts[parts.length - 2];
-      const commitRes = await githubAccessor({ repoOwner, repoName, maxCommits: 1 });
+      const commitRes = await githubAccessor({
+        repoOwner,
+        repoName,
+        maxCommits: 1,
+        repositoryStatus: study.repository_status,
+      });
       const topCommit = commitRes.ok ? commitRes.data.commits[0] : null;
       return { ...study, topCommit };
     })

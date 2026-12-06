@@ -55,12 +55,19 @@ export default async function CaseStudyDetailPage({
 
   const parts = study.github_repo.split("/");
   const [repoOwner, repoName] = [parts[parts.length - 2], parts[parts.length - 1]];
-  const commitRes = await githubAccessor({ repoOwner, repoName, maxCommits: 5 });
+  const commitRes = await githubAccessor({
+    repoOwner,
+    repoName,
+    maxCommits: 5,
+    repositoryStatus: study.repository_status,
+  });
   const topCommit = commitRes.ok ? commitRes.data.commits[0] : null;
   const credState = !commitRes.ok
-    ? commitRes.error.errorType === "repository_not_found"
-      ? "unavailable"
-      : "error"
+    ? commitRes.error.errorType === "repository_pending_publication"
+      ? "pending_publication"
+      : commitRes.error.errorType === "repository_not_found"
+        ? "unavailable"
+        : "error"
     : commitRes.data.commits.length === 0
       ? "unavailable"
       : "success";
@@ -120,7 +127,7 @@ export default async function CaseStudyDetailPage({
             commitMessage={topCommit?.message}
             authoredDate={topCommit?.authoredAt}
             isVerified={topCommit?.verified}
-            previewUrl={study.github_repo}
+            previewUrl={credState === "success" ? study.github_repo : undefined}
             state={credState}
           />
           <MetricsCard metrics={study.verifiable_metrics} />

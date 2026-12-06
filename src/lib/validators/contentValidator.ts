@@ -6,6 +6,7 @@ export const CaseStudyContentSchema = z.object({
   summary: z.string().max(280),
   tech_stack: z.array(z.string()).min(1),
   github_repo: z.string().url(),
+  repository_status: z.enum(["public", "private_pending_publication"]).optional().default("public"),
   preview_url: z.string().url().optional(),
   published_at: z.string(),
   problem_statement: z.string().optional(),

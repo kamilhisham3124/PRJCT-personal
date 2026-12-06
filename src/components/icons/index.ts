@@ -41,7 +41,6 @@ export {
   PhosphorSun,
   PhosphorMoon,
   PhosphorMapPin,
-  PhosphorMonitor,
 } from "./ThemeIcons";
 
 export {
