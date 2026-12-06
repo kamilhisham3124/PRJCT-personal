@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { PhosphorArrowRight, PhosphorShieldCheck } from "../icons";
+import { PhosphorArrowRight } from "../icons/NavigationIcons";
+import { PhosphorShieldCheck } from "../icons/BrandIcons";
 import { TechBadge } from "../shared/TechBadge";
 import { LinkedText } from "../shared/LinkedText";
 import type { CaseStudyItem } from "./ProjectCatalog";

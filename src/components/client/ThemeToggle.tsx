@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { PhosphorSun, PhosphorMoon } from "../icons";
+import { PhosphorSun, PhosphorMoon } from "../icons/ThemeIcons";
 
 export type ThemeMode = "light" | "dark";
 

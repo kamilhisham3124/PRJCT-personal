@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { PhosphorCaretDown } from "../icons";
+import { PhosphorCaretDown } from "../icons/NavigationIcons";
 
 export interface AccordionItem {
   id: string;

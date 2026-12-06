@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { PhosphorSquaresFour, PhosphorList } from "../icons";
+import { PhosphorSquaresFour, PhosphorList } from "../icons/ActionIcons";
 import type { GitHubCommitItem } from "../../lib/validators/githubValidator";
-import { ProjectGridCard } from "./ProjectGridCard";
-import { ProjectListCard } from "./ProjectListCard";
 
 export interface CaseStudyItem {
   slug: string;
@@ -15,6 +13,12 @@ export interface CaseStudyItem {
   topCommit?: GitHubCommitItem | null;
 }
 
+export interface RenderedCaseStudyCards {
+  slug: string;
+  gridCard: React.ReactNode;
+  listCard: React.ReactNode;
+}
+
 const CATEGORIES = [
   { id: "all", label: "All Projects" },
   { id: "backend", label: "Backend & Systems" },
@@ -23,9 +27,19 @@ const CATEGORIES = [
 
 const PAGE_SIZE = 10;
 
-export function ProjectCatalog({ caseStudies }: { caseStudies: CaseStudyItem[] }) {
+export function ProjectCatalog({
+  caseStudies,
+  renderedCards = [],
+}: {
+  caseStudies: CaseStudyItem[];
+  renderedCards?: RenderedCaseStudyCards[];
+}) {
   const [activeCat, setActiveCat] = useState<"all" | "backend" | "fullstack">("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const cardMap = useMemo(
+    () => new Map(renderedCards.map((entry) => [entry.slug, entry])),
+    [renderedCards]
+  );
 
   const filtered = useMemo(() => {
     return caseStudies.filter((study) => {
@@ -94,11 +108,19 @@ export function ProjectCatalog({ caseStudies }: { caseStudies: CaseStudyItem[] }
 
       {viewMode === "grid" ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filtered.map((study) => (<ProjectGridCard key={study.slug} study={study} />))}
+          {filtered.map((study) => (
+            <React.Fragment key={study.slug}>
+              {cardMap.get(study.slug)?.gridCard ?? <span>{study.title}</span>}
+            </React.Fragment>
+          ))}
         </div>
       ) : (
         <div className="flex flex-col divide-y divide-border-structural border border-border-structural rounded-lg bg-surface-elevated overflow-hidden shadow-card">
-          {filtered.map((study) => (<ProjectListCard key={study.slug} study={study} />))}
+          {filtered.map((study) => (
+            <React.Fragment key={study.slug}>
+              {cardMap.get(study.slug)?.listCard ?? <span>{study.title}</span>}
+            </React.Fragment>
+          ))}
         </div>
       )}
 

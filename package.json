@@ -14,7 +14,7 @@
     "test:smoke": "node scripts/smoke-test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
-    "test": "npm run audit:leak && npm run audit:lines && npm run audit:secrets && npm run test:unit && npm run typecheck && npm run lint",
+    "test": "npm run audit:leak && npm run audit:lines && npm run audit:secrets && npm run test:unit && npm run typecheck && npm run lint && npm run audit:bundle",
     "prebuild": "node scripts/preflight-env.mjs && npm run audit:leak && npm run audit:lines && npm run audit:secrets",
     "build": "next build",
     "start": "next start"

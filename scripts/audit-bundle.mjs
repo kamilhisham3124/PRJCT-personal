@@ -1,9 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 
 const rootDir = process.cwd();
 const MAX_IMAGE_BYTES = 1024 * 1024; // 1MB max per visual asset
 const MAX_CHUNK_BYTES = 200 * 1024; // 200KB max per compiled JS chunk
+const ROUTE_FIRST_LOAD_JS_BUDGET = 120 * 1024; // 120KB max gzipped First Load JS per route (NFR-001)
+const allowOverage = process.env.ALLOW_BUNDLE_OVERAGE === "1";
 
 console.log("[BUNDLE AUDIT] Verifying asset sizes and production bundle budget...");
 
@@ -70,6 +73,40 @@ if (!fs.existsSync(manifestPath) || !fs.existsSync(chunksDir)) {
       }
     }
     console.log(`[CHUNKS AUDITED] Verified ${auditedCount} production chunk(s).`);
+
+    // 3. Audit per-route gzipped First Load JS against NFR-001 (120 KB)
+    const appManifestPath = path.join(rootDir, ".next", "app-build-manifest.json");
+    if (fs.existsSync(appManifestPath)) {
+      const appManifest = JSON.parse(fs.readFileSync(appManifestPath, "utf8"));
+      const pages = appManifest.pages || {};
+      const skipped = new Set(["/_app", "/layout", "/_not-found/page"]);
+      let routeCount = 0;
+
+      for (const [route, files] of Object.entries(pages).sort()) {
+        if (skipped.has(route) || !Array.isArray(files)) continue;
+        routeCount++;
+        let totalGzipBytes = 0;
+        for (const relFile of new Set(files)) {
+          if (!relFile.endsWith(".js")) continue;
+          const filePath = path.join(rootDir, ".next", relFile);
+          if (fs.existsSync(filePath)) {
+            totalGzipBytes += zlib.gzipSync(fs.readFileSync(filePath)).length;
+          }
+        }
+        const totalKb = (totalGzipBytes / 1024).toFixed(2);
+        if (totalGzipBytes > ROUTE_FIRST_LOAD_JS_BUDGET) {
+          if (allowOverage) {
+            console.warn(`[BUNDLE WARNING] Route ${route} First Load JS is ${totalKb} KB (exceeds 120 KB budget; ALLOW_BUNDLE_OVERAGE=1 active)`);
+          } else {
+            console.error(`[BUNDLE VIOLATION] Route ${route} First Load JS is ${totalKb} KB (exceeds 120 KB NFR-001 budget)`);
+            violations++;
+          }
+        } else {
+          console.log(`[ROUTE OK] ${route}: ${totalKb} KB First Load JS`);
+        }
+      }
+      console.log(`[ROUTES AUDITED] Verified ${routeCount} route(s) against 120 KB First Load JS budget.`);
+    }
   }
 }
 

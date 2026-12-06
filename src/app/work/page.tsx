@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getAllCaseStudies } from "../../content";
 import { githubAccessor } from "../../lib/accessors/githubAccessor";
 import { ProjectCatalog } from "../../components/client/ProjectCatalog";
+import { ProjectGridCard } from "../../components/client/ProjectGridCard";
+import { ProjectListCard } from "../../components/client/ProjectListCard";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
 import { LinkedText } from "../../components/shared/LinkedText";
 
@@ -44,7 +46,14 @@ export default async function WorkPage() {
         </p>
       </div>
 
-      <ProjectCatalog caseStudies={studiesWithCommits} />
+      <ProjectCatalog
+        caseStudies={studiesWithCommits}
+        renderedCards={studiesWithCommits.map((study) => ({
+          slug: study.slug,
+          gridCard: <ProjectGridCard study={study} />,
+          listCard: <ProjectListCard study={study} />,
+        }))}
+      />
     </div>
   );
 }

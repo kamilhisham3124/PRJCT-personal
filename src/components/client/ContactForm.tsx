@@ -2,7 +2,12 @@
 
 import React, { useState } from "react";
 import { submitContactForm } from "../../lib/actions/submitContactForm";
-import { PhosphorPaperPlaneTilt, PhosphorCheckCircle, PhosphorWarningCircle, PhosphorSpinnerGap } from "../icons";
+import {
+  PhosphorPaperPlaneTilt,
+  PhosphorCheckCircle,
+  PhosphorWarningCircle,
+  PhosphorSpinnerGap,
+} from "../icons/StatusIcons";
 
 function FieldError({ id, msg }: { id: string; msg?: string }) {
   if (!msg) return null;
