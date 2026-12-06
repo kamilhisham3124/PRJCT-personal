@@ -10,3 +10,8 @@ out
 Thumbs.db
 __pycache__/
 *.py[cod]
+
+# Local-only audit tooling and captures (not part of application)
+artifact/
+artifacts/
+scripts/visual-qa/
