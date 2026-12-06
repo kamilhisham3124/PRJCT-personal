@@ -84,8 +84,12 @@ jobs:
       - name: Scan Secrets & Leaked Credentials
         run: npm run audit:secrets
 
-      - name: Audit Dependency Vulnerabilities (Report Only)
-        run: npm audit --audit-level=high || true
+      - name: Audit Dependency Vulnerabilities
+        # Blocks CI on high/critical advisories.
+        # If a legitimate advisory cannot be fixed (e.g., major version
+        # conflict), escalate to a manual approval gate rather than
+        # suppressing. See AGENTS.md Rule 3 amendment.
+        run: npm audit --audit-level=high
 
   unit-tests:
     name: Stage 3 - Automated Unit Test Suite
