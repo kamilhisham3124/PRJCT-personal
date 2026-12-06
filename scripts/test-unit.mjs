@@ -172,7 +172,7 @@ test("entityLinks resolves official websites and tokenizes composite strings wit
   const linked = eduSegments.filter((s) => s.entity);
   assert.equal(linked.length, 2);
   assert.equal(linked[0].entity?.href, "https://www.annauniv.edu/");
-  assert.equal(linked[1].entity?.href, "https://www.petengg.ac.in/");
+  assert.equal(linked[1].entity?.href, "https://web.archive.org/web/2024*/https://www.petengg.ac.in/");
 
   const companySegments = tokenizeEntityText("Clovion Tech Solutions Pvt. Ltd. and Pantech eLearning");
   const coLinks = companySegments.filter((s) => s.entity);

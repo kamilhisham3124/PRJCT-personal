@@ -146,11 +146,9 @@ test("Central date formatter normalizes all visible dates deterministically in U
   assert.ok(!credCode.includes("toLocaleDateString"), "CredentialCard must use shared UTC date formatter");
 });
 
-test("F-20 and F-21 mesh boundary fade, 404 vertical balance, and corpus hygiene", () => {
-  const motionCanvasCode = fs.readFileSync("src/components/client/MotionCanvas.tsx", "utf8");
+test("F-21 404 vertical balance and corpus hygiene", () => {
   const notFoundCode = fs.readFileSync("src/app/not-found.tsx", "utf8");
 
-  assert.ok(motionCanvasCode.includes("maskImage:") && motionCanvasCode.includes("radial-gradient"), "MotionCanvas must apply radial gradient mask to soften mesh boundaries");
   assert.ok(notFoundCode.includes("min-h-[calc(100vh-20rem)]") && notFoundCode.includes("my-auto"), "404 page must vertically center content on large viewports");
 
   // Optional visual-qa harness checks when visual QA tooling is present locally

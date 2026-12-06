@@ -15,7 +15,7 @@ export interface CredentialCardProps {
   authoredDate?: string;
   isVerified?: boolean;
   previewUrl?: string;
-  state: "loading" | "success" | "error" | "unavailable";
+  state: "loading" | "success" | "error" | "unavailable" | "pending_publication";
 }
 
 export function CredentialCard({
@@ -48,6 +48,19 @@ export function CredentialCard({
         </div>
         <p className="text-xs text-text-secondary">
           Recent commit history is temporarily unavailable from GitHub.
+        </p>
+      </div>
+    );
+  }
+
+  if (state === "pending_publication") {
+    return (
+      <div className="linkhunt-card p-4 sm:p-5">
+        <div className="text-xs font-mono font-medium text-[var(--text-secondary)] mb-1">
+          Repository not yet public
+        </div>
+        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          The source repository for this project is private at this time and available on request. Contact the author for access.
         </p>
       </div>
     );

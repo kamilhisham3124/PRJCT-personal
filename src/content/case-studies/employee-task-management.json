@@ -4,6 +4,7 @@
   "summary": "Full-stack web application orchestrating multi-departmental task assignment, state lifecycle tracking, and role-based access control with normalized PostgreSQL schema.",
   "tech_stack": ["Python", "Django", "Django REST Framework", "PostgreSQL", "Git"],
   "github_repo": "https://github.com/kamilhisham3124/employee-task-management",
+  "repository_status": "private_pending_publication",
   "preview_url": "https://github.com/kamilhisham3124/employee-task-management",
   "published_at": "2026-02-15",
   "role_and_responsibilities": "Sole Backend & Systems Engineer — Designed 3NF PostgreSQL schema, engineered 12 REST API endpoints with Django REST Framework, and configured role-based access control.",
