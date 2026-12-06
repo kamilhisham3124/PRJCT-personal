@@ -108,3 +108,7 @@ Refer to the permanent engineering guidelines:
 - [.context/SCHEMA.md](.context/SCHEMA.md) - Zod schemas and database definitions
 - [.context/API.md](.context/API.md) - REST and server action contracts
 - [.context/RULES.md](.context/RULES.md) - Hard negative constraints and coding guardrails
+
+## Repository Composition
+
+- **`.agents/skills/`:** Tracks workspace design and engineering workflow skills in-repo for cross-session reproducibility. Helper scripts in `.agents/skills/` (including Python utilities under `ui-styling/scripts`) are workflow tooling only and are not imported or executed by the Next.js application runtime. Note that GitHub's Dependency Graph scans repository helper manifests (`pip`) automatically; any alerts originating under `.agents/skills/` do not affect the production portfolio bundle. Moving `.agents/skills/` into a dedicated external tooling repository remains an open maintainer decision.
