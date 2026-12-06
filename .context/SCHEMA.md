@@ -166,7 +166,8 @@ ContactFormInputSchema = z.object({
 ContactFormResult =
   | { status: "success"; submittedAt: string }
   | { status: "validation-error"; fieldErrors: Record<string, string> }
-  | { status: "server-error" };
+  | { status: "unavailable"; message?: string }
+  | { status: "server-error"; message?: string };
 ```
 
 ---
@@ -200,7 +201,7 @@ AccessorResult<T> =
   | {
       ok: false;
       error: {
-        errorType: "network_failure" | "schema_invalid" | "upstream_unavailable" | "repository_not_found";
+        errorType: "network_failure" | "schema_invalid" | "upstream_unavailable" | "repository_not_found" | "rate_limited" | "auth_failure" | "vercel_token_missing" | "repository_pending_publication";
         occurredAt: string;  // ISO 8601
         retryable:  boolean;
       };

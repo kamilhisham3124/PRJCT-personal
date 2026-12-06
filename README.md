@@ -21,18 +21,28 @@ Personal portfolio website showcasing full-stack web applications, REST APIs, an
 
 ## Environment Variables
 
-Copy the example environment configuration or define the following in `.env.local`:
+Copy the example environment configuration or define the following in `.env.local` (or hosting CI secrets):
+
+| Variable | Dev | Production | Behavior if missing |
+|---|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Local in-memory store | **REQUIRED** (`contact_messages` table & `/lab` aggregate panel) | Contact Server Action returns `unavailable` with direct email/`mailto:` fallback |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Local in-memory store | **REQUIRED** (`contact_messages` insert & aggregate read) | Contact Server Action returns `unavailable` with direct email/`mailto:` fallback |
+| `VERCEL_ANALYTICS_API_TOKEN` | Static local demo metrics | **REQUIRED** for live `/lab/telemetry` & `/lab` edge metrics | Returns fail-closed `vercel_token_missing` unavailable state (zero simulated metrics) |
+| `GITHUB_API_TOKEN` | Unauthenticated GitHub API | **REQUIRED** for reliable `/work/[slug]` commit verification without hitting the 60 req/hr IP limit | Falls back to unauthenticated rate-limited API calls or typed `rate_limited` envelope |
 
 ```bash
-# Optional: GitHub personal access token for live commit validation
+# REQUIRED in production for reliable /work/[slug] commit verification (60 req/hr unauthenticated limit)
 GITHUB_API_TOKEN=
 
-# Optional: Supabase credentials for production contact submissions and telemetry
+# REQUIRED in production for /contact Server Action (contact_messages table + RLS policy)
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+# REQUIRED in production for live /lab and /lab/telemetry metrics
+VERCEL_ANALYTICS_API_TOKEN=
 ```
 
-When credentials are omitted, local mock providers ensure complete offline functionality during development.
+When omitted in local development, deterministic offline fallbacks keep dev mode functional; production deployments fail closed rather than fabricating telemetry or dropping inquiries silently.
 
 ## Development
 

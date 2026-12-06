@@ -5,6 +5,7 @@ import {
   ContactFormResult,
 } from "../validators/contactValidator";
 import { supabaseInsertContactMessage } from "../accessors/supabaseAccessor";
+import { getResumeContent } from "../../content";
 
 export async function submitContactForm(
   formData: FormData | Record<string, string>
@@ -63,7 +64,11 @@ export async function submitContactForm(
       message: compiledMessage,
     });
     if (!success) {
-      return { status: "server-error" };
+      const email = getResumeContent().contact.email;
+      return {
+        status: "unavailable",
+        message: `The contact form service is temporarily unavailable. Please email directly at ${email}.`,
+      };
     }
 
     return {

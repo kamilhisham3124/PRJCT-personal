@@ -5,7 +5,18 @@ import {
   TelemetryHistoryPoint,
   TelemetryHistoryPointSchema,
 } from "../validators/telemetryValidator";
-import { AccessorResult } from "./githubAccessor";
+import type { AccessorErrorEnvelope } from "../validators/errorEnvelope";
+import type { AccessorResult } from "./githubAccessor";
+
+function telemetryError(
+  errorType: AccessorErrorEnvelope["errorType"],
+  retryable: boolean
+): AccessorResult<never> {
+  return {
+    ok: false,
+    error: { errorType, occurredAt: new Date().toISOString(), retryable },
+  };
+}
 
 export async function vercelTelemetryAccessor(
   _request?: VercelTelemetryRequest
@@ -13,11 +24,11 @@ export async function vercelTelemetryAccessor(
   const token = process.env.VERCEL_ANALYTICS_API_TOKEN;
 
   if (!token) {
-    // Local development fallback data for offline environment
-    const baseLatency = 24.8;
-    const jitter = Math.floor(Math.random() * 4);
+    if (process.env.NODE_ENV === "production") {
+      return telemetryError("vercel_token_missing", false);
+    }
     const simulatedResponse: VercelTelemetryResponse = {
-      edgeLatencyMs: baseLatency + jitter,
+      edgeLatencyMs: 24.8,
       bundleSizeKb: 72.4,
       nodeStatus: [
         { region: "iad1 (US East)", status: "healthy" },
@@ -30,17 +41,7 @@ export async function vercelTelemetryAccessor(
     };
 
     const parsed = VercelTelemetryResponseSchema.safeParse(simulatedResponse);
-    if (!parsed.success) {
-      return {
-        ok: false,
-        error: {
-          errorType: "schema_invalid",
-          occurredAt: new Date().toISOString(),
-          retryable: false,
-        },
-      };
-    }
-    return { ok: true, data: parsed.data };
+    return parsed.success ? { ok: true, data: parsed.data } : telemetryError("schema_invalid", false);
   }
 
   try {
@@ -49,73 +50,30 @@ export async function vercelTelemetryAccessor(
       next: { revalidate: 60 },
     });
 
-    if (res.status === 401) {
-      return {
-        ok: false,
-        error: {
-          errorType: "auth_failure",
-          occurredAt: new Date().toISOString(),
-          retryable: false,
-        },
-      };
-    }
-    if (res.status === 429) {
-      return {
-        ok: false,
-        error: {
-          errorType: "rate_limited",
-          occurredAt: new Date().toISOString(),
-          retryable: true,
-        },
-      };
-    }
-    if (!res.ok) {
-      return {
-        ok: false,
-        error: {
-          errorType: "upstream_unavailable",
-          occurredAt: new Date().toISOString(),
-          retryable: true,
-        },
-      };
-    }
+    if (res.status === 401) return telemetryError("auth_failure", false);
+    if (res.status === 429) return telemetryError("rate_limited", true);
+    if (!res.ok) return telemetryError("upstream_unavailable", true);
 
-    const json = await res.json();
-    const parsed = VercelTelemetryResponseSchema.safeParse(json);
-    if (!parsed.success) {
-      return {
-        ok: false,
-        error: {
-          errorType: "schema_invalid",
-          occurredAt: new Date().toISOString(),
-          retryable: false,
-        },
-      };
-    }
-
-    return { ok: true, data: parsed.data };
+    const parsed = VercelTelemetryResponseSchema.safeParse(await res.json());
+    return parsed.success ? { ok: true, data: parsed.data } : telemetryError("schema_invalid", false);
   } catch (err) {
-    return {
-      ok: false,
-      error: {
-        errorType: "network_failure",
-        occurredAt: new Date().toISOString(),
-        retryable: true,
-      },
-    };
+    console.error("[vercelTelemetryAccessor] Telemetry fetch failed:", err);
+    return telemetryError("network_failure", true);
   }
 }
 
 export async function getTelemetryHistory(
   windowMinutes = 1440
 ): Promise<AccessorResult<TelemetryHistoryPoint[]>> {
+  if (process.env.NODE_ENV === "production" && !process.env.VERCEL_ANALYTICS_API_TOKEN) {
+    return telemetryError("vercel_token_missing", false);
+  }
   const pointsCount = Math.min(24, Math.floor(windowMinutes / 60));
   const points: TelemetryHistoryPoint[] = [];
   const now = Date.now();
 
   for (let i = pointsCount - 1; i >= 0; i--) {
-    const timeOffset = i * 60 * 60 * 1000;
-    const pointDate = new Date(now - timeOffset).toISOString();
+    const pointDate = new Date(now - i * 60 * 60 * 1000).toISOString();
     const baseline = 22 + Math.sin(i / 3) * 6;
     points.push({
       timestamp: pointDate,
@@ -124,19 +82,6 @@ export async function getTelemetryHistory(
     });
   }
 
-  const valid = points.every(
-    (p) => TelemetryHistoryPointSchema.safeParse(p).success
-  );
-  if (!valid) {
-    return {
-      ok: false,
-      error: {
-        errorType: "schema_invalid",
-        occurredAt: new Date().toISOString(),
-        retryable: false,
-      },
-    };
-  }
-
-  return { ok: true, data: points };
+  const valid = points.every((p) => TelemetryHistoryPointSchema.safeParse(p).success);
+  return valid ? { ok: true, data: points } : telemetryError("schema_invalid", false);
 }
