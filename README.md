@@ -83,10 +83,14 @@ npm run lint
 npm test
 
 # Additional diagnostic & operational tools:
-npm run audit:bundle      # Asset and production chunk size verification
+npm run audit:bundle      # Asset, chunk, and 120 KB per-route First Load JS budget verification
 npm run test:smoke        # Automated route health probe
 npm run diagnose:author   # Git author & commit attribution verification
 ```
+
+### Performance Bundle Budgets (`NFR-001`)
+
+`scripts/audit-bundle.mjs` enforces the `120 KB` (`122,880` bytes) gzipped First Load JS ceiling per route defined in `.context/PRD.md` (`NFR-001`), alongside the `200 KB` per-chunk cap and `1024 KB` image asset cap. When an urgent fix temporarily pushes a route above budget during emergency stabilization, `ALLOW_BUNDLE_OVERAGE=1` converts route overage failures into non-blocking warnings until follow-up optimization lands.
 
 ## Production Build
 

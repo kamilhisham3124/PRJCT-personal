@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { PhosphorCheck, PhosphorCopy } from "../icons";
+import { PhosphorCheck } from "../icons/StatusIcons";
+import { PhosphorCopy } from "../icons/ActionIcons";
 
 export function CodeSnippet({
   code,

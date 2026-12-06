@@ -2,10 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { useCanvasStore, CanvasLayout, CANVAS_MODULES } from "../../lib/stores/canvasStore";
+import { PhosphorSquaresFour } from "../icons/ActionIcons";
+import { PhosphorArrowRight } from "../icons/NavigationIcons";
 import {
-  PhosphorSquaresFour, PhosphorRows, PhosphorColumns,
-  PhosphorArrowCounterClockwise, PhosphorTerminalWindow, PhosphorArrowRight,
-} from "../icons";
+  PhosphorRows,
+  PhosphorColumns,
+  PhosphorArrowCounterClockwise,
+  PhosphorTerminalWindow,
+} from "../icons/LabIcons";
 
 export interface CodeCanvasProps {
   initialLayout: CanvasLayout;

@@ -8,6 +8,8 @@ import {
   TechJavaScriptIcon,
   TechHtmlIcon,
   TechCssIcon,
+} from "../../components/icons/TechIcons";
+import {
   TechPostgresIcon,
   TechSqliteIcon,
   TechDockerIcon,
@@ -17,12 +19,14 @@ import {
   TechPostmanIcon,
   TechVercelIcon,
   TechMysqlIcon,
+} from "../../components/icons/PlatformIcons";
+import {
   PhosphorHardDrives,
   PhosphorDatabase,
-  PhosphorShieldCheck,
   PhosphorTerminalWindow,
   PhosphorStack,
-} from "../../components/icons";
+} from "../../components/icons/LabIcons";
+import { PhosphorShieldCheck } from "../../components/icons/BrandIcons";
 
 export function getTechIcon(name: string): React.ComponentType<IconProps> {
   const normalized = name.toLowerCase().trim();

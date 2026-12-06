@@ -1,12 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import {
-  PhosphorDownloadSimple,
-  PhosphorCaretDown,
-  PhosphorFileText,
-  PhosphorArrowSquareOut,
-} from "../icons";
+import { PhosphorDownloadSimple, PhosphorArrowSquareOut } from "../icons/ActionIcons";
+import { PhosphorCaretDown } from "../icons/NavigationIcons";
+import { PhosphorFileText } from "../icons/StatusIcons";
 
 export function ResumeMenuButton() {
   const [isOpen, setIsOpen] = useState(false);

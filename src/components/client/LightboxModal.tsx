@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { PhosphorX, PhosphorMagnifyingGlassPlus, PhosphorArrowUpRight } from "../icons";
+import { PhosphorX, PhosphorMagnifyingGlassPlus } from "../icons/ActionIcons";
+import { PhosphorArrowUpRight } from "../icons/NavigationIcons";
 
 export function LightboxModal({
   src,

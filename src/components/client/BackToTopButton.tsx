@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { PhosphorArrowUp } from "../icons";
+import { PhosphorArrowUp } from "../icons/NavigationIcons";
 
 export function BackToTopButton() {
   const scrollToTop = () => {

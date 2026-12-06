@@ -3,10 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  PhosphorListDashes,
-  PhosphorX,
-} from "../icons";
+import { PhosphorListDashes } from "../icons/NavigationIcons";
+import { PhosphorX } from "../icons/ActionIcons";
 import { ThemeToggle } from "../client/ThemeToggle";
 import { MAIN_NAV_ITEMS, CONTACT_CTA_ITEM } from "../../lib/utils/navigation";
 
