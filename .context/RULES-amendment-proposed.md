@@ -2,7 +2,7 @@
 
 > Status: Proposed in immediate-risk remediation pass (`2026-12-06`). Human approval required before merging into `.context/RULES.md` and `AGENTS.md`.
 
-## Proposed Subsection (`AGENTS.md` Section 3 — Rule 3 & `.context/RULES.md` R-06)
+## Proposed Subsection (`AGENTS.md` Section 3 - Rule 3 & `.context/RULES.md` R-06)
 
 ### Rule 3 Exception Process (Security Maintenance Window)
 Updating versions of **existing** declared packages or transitive lockfile resolutions in `package.json` / `package-lock.json` is permitted only under all of the following conditions:
