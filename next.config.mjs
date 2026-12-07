@@ -40,13 +40,21 @@ const nextConfig = {
       },
     ];
   },
-  webpack: (config, { webpack }) => {
+  webpack: (config, { webpack, isServer, dev }) => {
     // Exclude .context directory from webpack bundling (BND-04 build-time pipeline boundary)
     config.plugins.push(
       new webpack.IgnorePlugin({
         resourceRegExp: /[\\/]\.context[\\/]/,
       })
     );
+    if (
+      !isServer &&
+      !dev &&
+      config.optimization?.splitChunks &&
+      typeof config.optimization.splitChunks === "object"
+    ) {
+      config.optimization.splitChunks.maxSize = 180 * 1024;
+    }
     return config;
   },
 };

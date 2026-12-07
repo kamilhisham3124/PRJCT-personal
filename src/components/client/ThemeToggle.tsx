@@ -1,9 +1,28 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { PhosphorSun, PhosphorMoon } from "../icons/ThemeIcons";
 
 export type ThemeMode = "light" | "dark";
+
+const emptySubscribe = () => () => {};
+
+function subscribeTheme(onStoreChange: () => void): () => void {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("portfolio-theme-sync", onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("portfolio-theme-sync", onStoreChange);
+  };
+}
+
+function getThemeSnapshot(): ThemeMode {
+  return readStoredTheme();
+}
+
+function getServerThemeSnapshot(): ThemeMode {
+  return "dark";
+}
 
 function readStoredTheme(): ThemeMode {
   try {
@@ -22,25 +41,13 @@ function applyTheme(mode: ThemeMode): void {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<ThemeMode>("dark");
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
-    const sync = () => {
-      const latest = readStoredTheme();
-      applyTheme(latest);
-      setTheme(latest);
-    };
-    sync();
-    setMounted(true);
-    window.addEventListener("storage", sync);
-    window.addEventListener("portfolio-theme-sync", sync);
-    return () => {
-      window.removeEventListener("storage", sync);
-      window.removeEventListener("portfolio-theme-sync", sync);
-    };
-  }, []);
+    applyTheme(theme);
+  }, [theme]);
 
   const handleToggle = () => {
     const next: ThemeMode = theme === "dark" ? "light" : "dark";
@@ -50,7 +57,6 @@ export function ThemeToggle() {
     } catch {
       // Storage may be unavailable in restricted browser contexts
     }
-    setTheme(next);
     window.dispatchEvent(new Event("portfolio-theme-sync"));
     setAnnouncement(next === "light" ? "Switched to light mode" : "Switched to dark mode");
   };

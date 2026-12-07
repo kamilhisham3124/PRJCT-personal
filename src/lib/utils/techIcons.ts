@@ -71,3 +71,7 @@ export function getTechIcon(name: string): React.ComponentType<IconProps> {
   // Universal technology & architectural stack fallback
   return PhosphorStack;
 }
+
+export function renderTechIcon(name: string, props: IconProps): React.ReactElement {
+  return React.createElement(getTechIcon(name), props);
+}
