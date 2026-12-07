@@ -23,10 +23,10 @@ export function ExecutiveBriefCard({ study }: { study: CaseStudyContent }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         {study.problem_statement && (
           <div className="flex flex-col gap-1">
-            <span className="font-mono font-medium text-[var(--text-secondary)] uppercase text-[10px]">
+            <span className="font-mono font-medium text-text-secondary uppercase text-[10px]">
               Constraint &amp; Problem
             </span>
-            <p className="text-[var(--text-primary)] leading-relaxed">
+            <p className="text-text-primary leading-relaxed">
               <LinkedText text={study.problem_statement} />
             </p>
           </div>
@@ -34,21 +34,21 @@ export function ExecutiveBriefCard({ study }: { study: CaseStudyContent }) {
 
         {study.architecture_overview && (
           <div className="flex flex-col gap-1">
-            <span className="font-mono font-medium text-[var(--text-secondary)] uppercase text-[10px]">
+            <span className="font-mono font-medium text-text-secondary uppercase text-[10px]">
               Engineered Solution
             </span>
-            <p className="text-[var(--text-primary)] leading-relaxed">
+            <p className="text-text-primary leading-relaxed">
               <LinkedText text={study.architecture_overview} />
             </p>
           </div>
         )}
 
         {topMetric && (
-          <div className="flex flex-col gap-1 md:col-span-2 pt-2 border-t border-[var(--border-structural)]">
-            <span className="font-mono font-medium text-[var(--text-secondary)] uppercase text-[10px]">
+          <div className="flex flex-col gap-1 md:col-span-2 pt-2 border-t border-border-structural">
+            <span className="font-mono font-medium text-text-secondary uppercase text-[10px]">
               Primary Verifiable Outcome
             </span>
-            <p className="font-mono font-semibold text-[var(--text-primary)]">
+            <p className="font-mono font-semibold text-text-primary">
               {topMetric.value} ({topMetric.metric})
             </p>
           </div>

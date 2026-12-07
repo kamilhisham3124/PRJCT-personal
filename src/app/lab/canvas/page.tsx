@@ -22,10 +22,10 @@ export default function LabCanvasPage() {
       />
 
       <header>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-h1 font-display font-bold tracking-tight text-text-primary">
           Interactive Component Canvas
         </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-[65ch] leading-relaxed">
           <LinkedText text="Demonstrates modular React component composition and client-side state management. Layout transitions update synchronously in Zustand without network requests." />
         </p>
       </header>
@@ -39,10 +39,10 @@ export default function LabCanvasPage() {
           <div className="text-xs font-mono font-medium text-fg-accent mb-1">
             Fast Interaction
           </div>
-          <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1.5">
+          <h3 className="text-sm font-display font-bold text-text-primary mb-1.5">
             Zero Network Overhead
           </h3>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs text-text-secondary leading-relaxed">
             Zero network dependency once mounted. The canvas continues functioning
             identically when offline, isolating presentation from network jitter.
           </p>
@@ -52,10 +52,10 @@ export default function LabCanvasPage() {
           <div className="text-xs font-mono font-medium text-fg-accent mb-1">
             State Scope
           </div>
-          <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1.5">
+          <h3 className="text-sm font-display font-bold text-text-primary mb-1.5">
             State Isolation
           </h3>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs text-text-secondary leading-relaxed">
             <LinkedText text="Zustand state store is isolated to this subtree, and state history is capped to prevent unbounded memory growth." />
           </p>
         </SurfaceCard>
@@ -64,10 +64,10 @@ export default function LabCanvasPage() {
           <div className="text-xs font-mono font-medium text-fg-accent mb-1">
             Accessibility
           </div>
-          <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1.5">
+          <h3 className="text-sm font-display font-bold text-text-primary mb-1.5">
             Keyboard Operability
           </h3>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs text-text-secondary leading-relaxed">
             Fully keyboard navigable with Tab, Enter, and Space. Accessible attributes
             and live regions provide screen-reader parity.
           </p>

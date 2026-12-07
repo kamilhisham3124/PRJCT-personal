@@ -21,6 +21,9 @@ const { AccessorErrorEnvelopeSchema } = await import(
 const { resolveBadgeEntity, tokenizeEntityText } = await import(
   "../src/lib/utils/entityLinks.ts"
 );
+const { filterCaseStudies, matchesCaseStudyCategory } = await import(
+  "../src/lib/utils/caseStudyMeta.ts"
+);
 
 test("ContactFormInputSchema validates correct inputs", () => {
   const valid = {
@@ -178,4 +181,29 @@ test("entityLinks resolves official websites and tokenizes composite strings wit
   const coLinks = companySegments.filter((s) => s.entity);
   assert.equal(coLinks[0].entity?.href, "https://www.clovion.org/");
   assert.equal(coLinks[1].entity?.href, "https://pantechelearning.com/");
+});
+
+test("filterCaseStudies filters cleanly by category and stack/keyword query", () => {
+  const sample = [
+    {
+      slug: "employee-task-management",
+      title: "Employee Task Management REST API",
+      summary: "Django REST backend with PostgreSQL role permissions.",
+      tech_stack: ["Python", "Django REST", "PostgreSQL"],
+    },
+    {
+      slug: "gift-delivery-ecommerce",
+      title: "Online Gift Delivery Web Platform",
+      summary: "Full-stack cart and checkout system in SQLite.",
+      tech_stack: ["Python", "Django", "SQLite"],
+    },
+  ];
+  assert.equal(filterCaseStudies(sample, "all", "").length, 2);
+  assert.equal(filterCaseStudies(sample, "backend", "").length, 1);
+  assert.equal(filterCaseStudies(sample, "fullstack", "").length, 1);
+  assert.equal(filterCaseStudies(sample, "all", "PostgreSQL").length, 1);
+  assert.equal(filterCaseStudies(sample, "all", "sqlite").length, 1);
+  assert.equal(filterCaseStudies(sample, "backend", "sqlite").length, 0);
+  assert.equal(matchesCaseStudyCategory(sample[0], "backend"), true);
+  assert.equal(matchesCaseStudyCategory(sample[1], "backend"), false);
 });

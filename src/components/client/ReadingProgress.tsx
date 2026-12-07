@@ -23,18 +23,11 @@ export function ReadingProgress() {
   }, []);
 
   return (
-    <div
-      role="progressbar"
+    <progress
+      value={progress}
+      max={100}
       aria-label="Case study reading depth"
-      aria-valuenow={progress}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      className="fixed top-0 left-0 right-0 h-1 bg-transparent z-50 pointer-events-none"
-    >
-      <div
-        className="h-full bg-[var(--accent-signal)] transition-all duration-150 ease-out"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
+      className="reading-progress fixed top-0 left-0 right-0 w-full h-1 z-50 pointer-events-none appearance-none"
+    />
   );
 }

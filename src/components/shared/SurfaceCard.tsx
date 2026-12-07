@@ -4,6 +4,7 @@ export type SurfaceCardVariant = "default" | "plain";
 
 export interface SurfaceCardProps {
   variant?: SurfaceCardVariant;
+  interactive?: boolean;
   as?: "div" | "section" | "article";
   className?: string;
   children: React.ReactNode;
@@ -12,6 +13,7 @@ export interface SurfaceCardProps {
 
 export function SurfaceCard({
   variant = "default",
+  interactive = false,
   as = "div",
   className = "",
   children,
@@ -21,7 +23,7 @@ export function SurfaceCard({
   const variantClass =
     variant === "plain"
       ? "linkhunt-card-plain"
-      : "linkhunt-card p-4 sm:p-5";
+      : `linkhunt-card p-4 sm:p-5${interactive ? " portfolio-card-interactive" : ""}`;
 
   return (
     <Tag

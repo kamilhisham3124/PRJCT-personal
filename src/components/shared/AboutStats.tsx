@@ -16,13 +16,13 @@ export function AboutStats() {
           key={stat.label}
           className="linkhunt-card p-3 sm:p-4 flex flex-col gap-1 text-center sm:text-left"
         >
-          <span className="text-lg sm:text-2xl font-bold font-mono tracking-tight text-[var(--text-primary)]">
+          <span className="text-lg sm:text-2xl font-bold font-mono tracking-tight text-text-primary">
             {stat.value}
           </span>
-          <span className="text-xs font-semibold text-[var(--text-primary)] leading-snug">
+          <span className="text-xs font-semibold text-text-primary leading-snug">
             {stat.label}
           </span>
-          <span className="text-[11px] text-[var(--text-secondary)] leading-tight">
+          <span className="text-[11px] text-text-secondary leading-tight">
             <LinkedText text={stat.sub} />
           </span>
         </div>

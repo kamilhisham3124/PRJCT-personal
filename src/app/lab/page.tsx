@@ -19,10 +19,10 @@ export default function LabIndexPage() {
     <div className="flex flex-col gap-8">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Lab" }]} />
       <header>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-h1 font-display font-bold tracking-tight text-text-primary">
           Engineering Lab &amp; Demos
         </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-[65ch] leading-relaxed">
           Interactive demonstrations of client-side state management, responsive UI composition,
           and benchmarked edge telemetry metrics.
         </p>
@@ -33,7 +33,7 @@ export default function LabIndexPage() {
 
       {/* Lab Modules Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="group linkhunt-card p-4 sm:p-6 flex flex-col justify-between hover:shadow-card-hover transition-all">
+        <div className="group linkhunt-card portfolio-card-interactive p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="relative w-full h-40 rounded-lg overflow-hidden border border-border-structural mb-4 bg-surface-terminal">
               <Image
@@ -44,7 +44,7 @@ export default function LabIndexPage() {
                 className="object-cover"
               />
             </div>
-            <h2 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors">
+            <h2 className="text-lg font-display font-bold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors motion-reduce:transition-none">
               Interactive Component Canvas
             </h2>
             <p className="text-sm text-text-secondary mb-4 leading-relaxed">
@@ -68,11 +68,11 @@ export default function LabIndexPage() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg-accent hover:underline pt-4 border-t border-border-structural min-h-[44px]"
           >
             <span>Open Interactive Canvas</span>
-            <PhosphorArrowRight className="w-3.5 h-3.5" />
+            <PhosphorArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transform-none" />
           </Link>
         </div>
 
-        <div className="group linkhunt-card p-4 sm:p-6 flex flex-col justify-between transition-all">
+        <div className="group linkhunt-card portfolio-card-interactive p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="relative w-full h-40 rounded-lg overflow-hidden border border-border-structural mb-4 bg-surface-terminal">
               <Image
@@ -83,7 +83,7 @@ export default function LabIndexPage() {
                 className="object-cover"
               />
             </div>
-            <h2 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors">
+            <h2 className="text-lg font-display font-bold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors motion-reduce:transition-none">
               Edge Telemetry Snapshot
             </h2>
             <p className="text-sm text-text-secondary mb-4 leading-relaxed">
@@ -108,7 +108,7 @@ export default function LabIndexPage() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg-accent hover:underline pt-4 border-t border-border-structural min-h-[44px]"
           >
             <span>Inspect 24-Hour Telemetry</span>
-            <PhosphorArrowRight className="w-3.5 h-3.5" />
+            <PhosphorArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transform-none" />
           </Link>
         </div>
       </div>

@@ -46,3 +46,12 @@ Every badge component (`TechBadge`) mandates:
 1. **Decorative Accompanying Icons**: Marked `aria-hidden="true"`. The adjacent visible text conveys meaning without duplicate announcements.
 2. **Icon-Only Controls**: Must have explicit `aria-label` or `aria-labelledby`, visible focus rings (`focus-visible:ring-2`), and $\ge 44\times 44$px interactive bounding box.
 3. **Reduced Motion**: Respects `prefers-reduced-motion: reduce`; no infinite spinning or distracting icon animations.
+
+---
+
+## 5. Layout Container, Surface Hierarchy & Motion
+
+- **Layout Measure (`max-w-dense`)**: `1000px` maximum page width with balanced multi-column desktop proportions and `65ch` prose limits on narrative paragraphs.
+- **Typography Scale**: Self-hosted `Red Hat Display` (`font-display`) for hero, page titles, and section headings; `Red Hat Text` for body copy; `Red Hat Mono` for metrics, category tags, and technical labels (`src/app/typography.css`).
+- **Surface Semantics**: Static architectural panels (`.linkhunt-card`, executive summaries, metrics callouts) remain grounded without pointer hover translation; interactive project and navigation cards opt into subtle hover elevation via `.portfolio-card-interactive`, disabled automatically under `prefers-reduced-motion: reduce`.
+- **Shareability & Reading Progress**: Deep-link copy controls (`ShareLinkButton`) use native Clipboard API with live polite status announcements, and case study scroll depth uses semantic `<progress>` styling (`.reading-progress`) without runtime inline width styles.

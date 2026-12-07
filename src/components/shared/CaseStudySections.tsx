@@ -41,20 +41,20 @@ export function CaseStudySections({ study }: { study: CaseStudyContent }) {
 
   return (
     <div className="flex flex-col gap-5 sm:gap-8">
-      <section className="flex flex-col gap-2.5 sm:gap-3 pb-4 sm:pb-6 border-b border-[var(--border-structural)]">
-        <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+      <section className="flex flex-col gap-2.5 sm:gap-3 pb-4 sm:pb-6 border-b border-border-structural">
+        <h2 className="text-base sm:text-lg font-display font-bold tracking-tight text-text-primary">
           01. Context &amp; Problem
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-sm text-text-secondary leading-relaxed">
           <LinkedText text={study.problem_narrative || study.summary} />
         </p>
       </section>
 
-      <section className="flex flex-col gap-2.5 sm:gap-3 pb-4 sm:pb-6 border-b border-[var(--border-structural)]">
-        <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+      <section className="flex flex-col gap-2.5 sm:gap-3 pb-4 sm:pb-6 border-b border-border-structural">
+        <h2 className="text-base sm:text-lg font-display font-bold tracking-tight text-text-primary">
           02. Architecture &amp; Implementation
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-sm text-text-secondary leading-relaxed">
           <LinkedText text={study.architecture_narrative || study.role_and_responsibilities || ""} />
         </p>
         <div className="mt-1">
@@ -62,11 +62,11 @@ export function CaseStudySections({ study }: { study: CaseStudyContent }) {
         </div>
       </section>
 
-      <section className="flex flex-col gap-2.5 sm:gap-3 pb-4 sm:pb-6 border-b border-[var(--border-structural)]">
-        <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+      <section className="flex flex-col gap-2.5 sm:gap-3 pb-4 sm:pb-6 border-b border-border-structural">
+        <h2 className="text-base sm:text-lg font-display font-bold tracking-tight text-text-primary">
           03. Database Schema &amp; Data Integrity
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-sm text-text-secondary leading-relaxed">
           <LinkedText text={study.database_design || ""} />
         </p>
         {study.slug === "employee-task-management" ? (

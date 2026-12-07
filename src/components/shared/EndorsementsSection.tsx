@@ -10,11 +10,11 @@ import { LinkedText } from "./LinkedText";
 export function EndorsementsSection() {
   return (
     <section aria-label="Professional References and Verification" className="flex flex-col gap-3 sm:gap-4">
-      <div className="pb-2 border-b border-[var(--border-structural)]">
-        <h2 className="text-base font-semibold text-[var(--text-primary)]">
+      <div className="pb-2 border-b border-border-structural">
+        <h2 className="text-base font-display font-bold text-text-primary">
           Engineering References &amp; Verification
         </h2>
-        <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+        <p className="text-xs text-text-secondary mt-0.5">
           Professional supervision and academic verification available upon request for hiring diligence.
         </p>
       </div>

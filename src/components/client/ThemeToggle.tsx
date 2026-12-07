@@ -74,7 +74,7 @@ export function ThemeToggle() {
         onClick={handleToggle}
         title={nextLabel}
         aria-label={`${isDark ? "Dark mode" : "Light mode"} active. ${nextLabel}.`}
-        className="min-w-[44px] min-h-[44px] p-2.5 inline-flex items-center justify-center rounded-lg border border-control-border bg-surface-elevated text-text-secondary hover:text-text-primary hover:bg-surface-secondary hover:border-border-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-header transition-colors"
+        className="min-w-[44px] min-h-[44px] p-2.5 inline-flex items-center justify-center rounded-lg border border-control-border bg-surface-elevated text-text-secondary hover:text-text-primary hover:bg-surface-secondary hover:border-border-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-header transition-colors motion-reduce:transition-none"
       >
         {isDark ? (
           <PhosphorMoon className="w-4 h-4 shrink-0 text-fg-accent" filled />
