@@ -17,7 +17,7 @@ export function ProjectListCard({ study }: { study: CaseStudyItem }) {
   const formattedDate = formatMonthYear(study.published_at);
 
   return (
-    <article className="p-3.5 sm:p-5 flex flex-col gap-3 hover:bg-surface-secondary transition-colors min-w-0">
+    <article className="group p-3.5 sm:p-5 flex flex-col gap-3 hover:bg-surface-secondary transition-colors motion-reduce:transition-none min-w-0">
       <div className="flex items-start gap-3 sm:gap-4 min-w-0">
         <Link
           href={`/work/${study.slug}`}
@@ -48,7 +48,7 @@ export function ProjectListCard({ study }: { study: CaseStudyItem }) {
           </div>
           <Link
             href={`/work/${study.slug}`}
-            className="text-sm sm:text-base font-semibold text-text-primary hover:text-fg-accent hover:underline transition-colors leading-snug inline-flex items-center min-h-[44px] py-1"
+            className="text-sm sm:text-base font-display font-bold text-text-primary hover:text-fg-accent hover:underline transition-colors motion-reduce:transition-none leading-snug inline-flex items-center min-h-[44px] py-1"
           >
             {study.title}
           </Link>

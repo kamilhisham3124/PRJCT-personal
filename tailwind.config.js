@@ -90,7 +90,7 @@ module.exports = {
         button: "0 1px 2px 0 rgba(15, 20, 28, 0.06)",
       },
       maxWidth: {
-        dense: "860px",
+        dense: "1000px",
       },
     },
   },

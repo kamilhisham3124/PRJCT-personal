@@ -65,7 +65,7 @@ export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
   return (
     <form onSubmit={handleSubmit} noValidate className="linkhunt-card p-4 sm:p-6 flex flex-col gap-4 w-full min-w-0">
       <div className="border-b border-border-structural pb-3">
-        <h2 className="text-base font-semibold text-text-primary">Send a direct message</h2>
+        <h2 className="text-base font-display font-bold text-text-primary">Send a direct message</h2>
         <p className="text-xs text-text-secondary mt-0.5">Fields marked with <span aria-hidden="true">*</span><span className="sr-only">an asterisk</span> are required.</p>
       </div>
 
@@ -99,8 +99,8 @@ export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
         <FieldError id="err-message" msg={fieldErrors.message} />
       </div>
 
-      <button type="submit" disabled={formState === "submitting"} className="w-full py-2.5 px-5 linkhunt-btn-primary rounded-lg flex items-center justify-center gap-2 group text-xs min-h-[44px]">
-        {formState === "submitting" ? (<><PhosphorSpinnerGap className="w-4 h-4 animate-spin" /><span>Sending...</span></>) : (<><span className="text-xs">Send Message</span><PhosphorPaperPlaneTilt className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" /></>)}
+      <button type="submit" disabled={formState === "submitting"} className="w-full py-2.5 px-5 linkhunt-btn-primary rounded-lg flex items-center justify-center gap-2 group text-xs min-h-[44px] motion-reduce:transform-none motion-reduce:transition-none">
+        {formState === "submitting" ? (<><PhosphorSpinnerGap className="w-4 h-4 animate-spin motion-reduce:animate-none" /><span>Sending...</span></>) : (<><span className="text-xs">Send Message</span><PhosphorPaperPlaneTilt className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transform-none motion-reduce:transition-none" /></>)}
       </button>
 
       <p className="text-[11px] text-center text-text-secondary font-medium -mt-1">

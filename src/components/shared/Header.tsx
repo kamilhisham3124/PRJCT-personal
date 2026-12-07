@@ -25,13 +25,13 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border-structural bg-surface-header backdrop-blur-md transition-colors">
-      <div className="max-w-dense mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="max-w-dense mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-h-[44px] py-1 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-accent-primary text-fg-on-emphasis border border-accent-border flex items-center justify-center font-bold text-xs tracking-tight shrink-0 shadow-button">
+          <div className="w-8 h-8 rounded-lg bg-accent-primary text-fg-on-emphasis border border-accent-border flex items-center justify-center font-display font-bold text-xs tracking-tight shrink-0 shadow-button transition-transform group-hover:scale-[1.03] motion-reduce:transform-none">
             KH
           </div>
           <div className="flex flex-col">
-            <span className="font-semibold text-sm tracking-tight text-text-primary">Kamil Hisham</span>
+            <span className="font-display font-bold text-sm tracking-tight text-text-primary">Kamil Hisham</span>
             <span className="text-[11px] font-mono text-text-secondary hidden min-[380px]:block">Software Engineer</span>
           </div>
         </Link>
@@ -45,10 +45,13 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`min-w-[44px] min-h-[44px] px-3 inline-flex items-center justify-center text-xs rounded-md transition-colors ${isCurrent ? "bg-accent-subtle text-fg-accent font-semibold" : "text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-medium"
+                className={`relative min-w-[44px] min-h-[44px] px-3.5 inline-flex items-center justify-center text-xs rounded-md transition-colors motion-reduce:transition-none ${isCurrent ? "bg-accent-subtle text-fg-accent font-semibold" : "text-text-secondary hover:text-text-primary hover:bg-surface-secondary font-medium"
                   }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {isCurrent && (
+                  <span aria-hidden="true" className="absolute bottom-1.5 left-3 right-3 h-0.5 rounded-sm bg-accent-primary" />
+                )}
               </Link>
             );
           })}

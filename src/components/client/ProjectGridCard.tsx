@@ -17,7 +17,7 @@ export function ProjectGridCard({ study }: { study: CaseStudyItem }) {
   const formattedDate = formatMonthYear(study.published_at);
 
   return (
-    <article className="group linkhunt-card p-5 sm:p-6 flex flex-col justify-between hover:shadow-card-hover transition-all">
+    <article className="group linkhunt-card portfolio-card-interactive p-5 sm:p-6 flex flex-col justify-between">
       <div>
         <Link
           href={`/work/${study.slug}`}
@@ -41,7 +41,7 @@ export function ProjectGridCard({ study }: { study: CaseStudyItem }) {
             </span>
           )}
         </div>
-        <h2 className="text-lg font-semibold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors">
+        <h2 className="text-lg font-display font-bold text-text-primary mb-2 group-hover:text-fg-accent group-hover:underline transition-colors motion-reduce:transition-none">
           <Link href={`/work/${study.slug}`}>{study.title}</Link>
         </h2>
         <p className="text-sm text-text-secondary mb-4 leading-relaxed line-clamp-2">
@@ -57,7 +57,7 @@ export function ProjectGridCard({ study }: { study: CaseStudyItem }) {
         <span className="text-text-secondary font-medium font-mono text-[11px] whitespace-nowrap shrink-0">{formattedDate}</span>
         <Link href={`/work/${study.slug}`} className="inline-flex items-center gap-1.5 text-xs font-semibold text-fg-accent hover:underline min-h-[44px] whitespace-nowrap shrink-0">
           <span>View Case Study</span>
-          <PhosphorArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          <PhosphorArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transform-none" />
         </Link>
       </div>
     </article>

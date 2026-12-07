@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { ContactForm } from "../../components/client/ContactForm";
+import { ShareLinkButton } from "../../components/client/ShareLinkButton";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
 import { getResumeContent } from "../../content";
 import {
@@ -26,10 +27,13 @@ export default function ContactPage() {
     <div className="flex flex-col gap-5 sm:gap-8">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
       <header>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-          Contact &amp; Inquiries
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-2xl leading-relaxed">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <h1 className="text-h1 font-display font-bold tracking-tight text-text-primary">
+            Contact &amp; Inquiries
+          </h1>
+          <ShareLinkButton path="/contact" label="Copy contact link" />
+        </div>
+        <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-[65ch] leading-relaxed">
           Interested in working together or discussing engineering roles? Feel free to send a message
           or reach out directly through any of the channels below.
         </p>
@@ -40,13 +44,13 @@ export default function ContactPage() {
 
         <div className="flex flex-col gap-4 sm:gap-6 min-w-0">
           <section className="linkhunt-card p-4 sm:p-6 min-w-0">
-            <h2 className="text-xs font-mono font-medium uppercase tracking-wider text-[var(--text-secondary)] mb-4 pb-2 border-b border-[var(--border-structural)]">
+            <h2 className="text-xs font-mono font-medium uppercase tracking-wider text-text-secondary mb-4 pb-2 border-b border-border-structural">
               Contact Information
             </h2>
             <div className="space-y-4 text-sm min-w-0">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border-structural)] min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 rounded-lg bg-surface-secondary border border-border-structural min-w-0">
                 <div className="flex items-center gap-3 min-w-0">
-                  <PhosphorEnvelopeSimple className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
+                  <PhosphorEnvelopeSimple className="w-4 h-4 text-text-secondary shrink-0" />
                   <div className="min-w-0">
                     <span className="text-[11px] font-mono text-text-secondary block">Email (Gmail)</span>
                     <a

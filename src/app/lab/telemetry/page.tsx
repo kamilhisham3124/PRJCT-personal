@@ -27,10 +27,10 @@ export default async function LabTelemetryPage() {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Lab", href: "/lab" }, { label: "Edge Telemetry" }]} />
 
       <header>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-h1 font-display font-bold tracking-tight text-text-primary">
           Edge Telemetry &amp; Latency
         </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-[65ch] leading-relaxed">
           Architectural telemetry view displaying edge response times and node health benchmarks cached with 60-second background revalidation.
         </p>
       </header>

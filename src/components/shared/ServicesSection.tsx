@@ -42,9 +42,9 @@ const SERVICES = [
 export function ServicesSection() {
   return (
     <section aria-label="Core Engineering Competencies" className="flex flex-col gap-3 sm:gap-5">
-      <div className="pb-2 border-b border-[var(--border-structural)]">
-        <h2 className="text-base font-semibold text-[var(--text-primary)]">Core Engineering Competencies</h2>
-        <p className="text-xs text-[var(--text-secondary)] mt-0.5">Specialized backend and full-stack disciplines with concrete technical deliverables.</p>
+      <div className="pb-2 border-b border-border-structural">
+        <h2 className="text-base font-display font-bold text-text-primary">Core Engineering Competencies</h2>
+        <p className="text-xs text-text-secondary mt-0.5">Specialized backend and full-stack disciplines with concrete technical deliverables.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
@@ -59,7 +59,7 @@ export function ServicesSection() {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <Icon className="w-4 h-4 text-fg-accent shrink-0" />
-                  <h3 className="text-sm font-semibold text-text-primary">{service.title}</h3>
+                  <h3 className="text-sm font-display font-semibold text-text-primary">{service.title}</h3>
                 </div>
                 <p className="text-xs text-text-secondary leading-relaxed mb-2">
                   <LinkedText text={service.description} />

@@ -12,6 +12,7 @@ import { Breadcrumb } from "../../../components/shared/Breadcrumb";
 import { LinkedText } from "../../../components/shared/LinkedText";
 import { ReadingProgress } from "../../../components/client/ReadingProgress";
 import { LightboxModal } from "../../../components/client/LightboxModal";
+import { ShareLinkButton } from "../../../components/client/ShareLinkButton";
 import { CaseStudySections } from "../../../components/shared/CaseStudySections";
 import { ExecutiveBriefCard } from "../../../components/shared/ExecutiveBriefCard";
 
@@ -86,10 +87,13 @@ export default async function CaseStudyDetailPage({
       <CaseStudyNav items={navItems} currentPath={`/work/${slug}`} />
 
       <header className="pb-2">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-          {study.title}
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2 max-w-3xl leading-relaxed">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <h1 className="text-h1 font-display font-bold tracking-tight text-text-primary">
+            {study.title}
+          </h1>
+          <ShareLinkButton path={`/work/${slug}`} label="Copy case study link" />
+        </div>
+        <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-[65ch] leading-relaxed">
           <LinkedText text={study.summary} />
         </p>
         {study.role_and_responsibilities && (

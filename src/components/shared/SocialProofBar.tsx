@@ -14,8 +14,8 @@ const TECH_ECOSYSTEM = [
 
 export function SocialProofBar() {
   return (
-    <section aria-label="Core Technologies" className="py-2.5 border-y border-border-structural">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+    <section aria-label="Core Technologies" className="py-3 border-y border-border-structural">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
         <span className="text-[11px] font-mono uppercase tracking-wider text-text-secondary shrink-0 select-none">
           Core Technologies
         </span>

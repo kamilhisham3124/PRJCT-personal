@@ -27,6 +27,7 @@ input, select, textarea { accent-color: var(--accent-primary); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .portfolio-card-interactive:hover { transform: none !important; }
 }
 
 /* Architectural Card Surface */
@@ -35,20 +36,17 @@ input, select, textarea { accent-color: var(--accent-primary); }
   border: 1px solid var(--border-structural);
   border-radius: 0.75rem;
   box-shadow: var(--shadow-sm);
+}
+.portfolio-card-interactive {
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, box-shadow 0.2s ease;
 }
-.linkhunt-card:hover {
+.portfolio-card-interactive:hover {
   transform: translateY(-2px);
   border-color: var(--border-highlight);
   box-shadow: var(--shadow-card-hover);
 }
 @layer components {
-  .linkhunt-card-plain {
-    background-color: transparent;
-    border-top: 1px solid var(--border-structural);
-    border-radius: 0;
-    box-shadow: none;
-  }
+  .linkhunt-card-plain { background-color: transparent; border-top: 1px solid var(--border-structural); border-radius: 0; box-shadow: none; }
 }
 
 /* Primary & Secondary Action Buttons */
@@ -140,6 +138,8 @@ input, select, textarea { accent-color: var(--accent-primary); }
 .terminal-scrollbar::-webkit-scrollbar { height: 8px; }
 .terminal-scrollbar::-webkit-scrollbar-track { background: var(--surface-terminal-bar); border-radius: 4px; }
 .terminal-scrollbar::-webkit-scrollbar-thumb { background: var(--border-highlight); border-radius: 4px; }
-.code-fade-right {
-  background: linear-gradient(90deg, transparent 0%, var(--surface-terminal) 88%);
-}
+.code-fade-right { background: linear-gradient(90deg, transparent 0%, var(--surface-terminal) 88%); }
+.reading-progress { background: transparent; border: 0; }
+.reading-progress::-webkit-progress-bar { background: transparent; }
+.reading-progress::-webkit-progress-value { background-color: var(--accent-signal); transition: width 0.15s ease-out; }
+.reading-progress::-moz-progress-bar { background-color: var(--accent-signal); }
