@@ -11,7 +11,8 @@ Thumbs.db
 __pycache__/
 *.py[cod]
 
-# Local-only audit tooling and captures (not part of application)
+# Local-only tooling, skills, audit artifacts, and captures (not part of application)
+.agents/
 artifact/
 artifacts/
 scripts/visual-qa/
