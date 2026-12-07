@@ -11,7 +11,7 @@ export const ContactFormInputSchema = z.object({
 
 export const ContactFormResultSchema = z.object({
   status: z.enum(["success", "validation-error", "server-error", "unavailable"]),
-  fieldErrors: z.record(z.string()).optional(),
+  fieldErrors: z.record(z.string(), z.string()).optional(),
   message: z.string().optional(),
   submittedAt: z.string().datetime().optional(),
 });
